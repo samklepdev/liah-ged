@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { GradedQuestion } from './api';
+import { MathText } from './MathText';
 
 function MissedQuestion({ question }: { question: GradedQuestion }) {
   const chosen = question.options.find((o) => o.id === question.selectedOptionId);
@@ -8,21 +9,23 @@ function MissedQuestion({ question }: { question: GradedQuestion }) {
   return (
     <li className="result-missed">
       <p className="result-q">
-        ✕ {question.position}. {question.prompt}
+        ✕ {question.position}. <MathText text={question.prompt} />
       </p>
       <p className="result-line">
         {chosen ? (
           <>
-            You chose <strong>{chosen.label}</strong> — {chosen.body}
+            You chose <strong>{chosen.label}</strong> — <MathText text={chosen.body} />
           </>
         ) : (
           <em>You left this blank</em>
         )}
       </p>
       <p className="result-line">
-        Correct is <strong>{correct.label}</strong> — {correct.body}
+        Correct is <strong>{correct.label}</strong> — <MathText text={correct.body} />
       </p>
-      <p className="result-explanation">{question.explanation}</p>
+      <p className="result-explanation">
+        <MathText text={question.explanation} />
+      </p>
       <span className="result-module">{question.moduleTitle}</span>
     </li>
   );
@@ -36,11 +39,15 @@ function CorrectQuestion({ question }: { question: GradedQuestion }) {
     <li className="result-correct">
       <button type="button" className="result-toggle" onClick={() => setOpen(!open)}>
         <span>
-          ✓ {question.position}. {question.prompt}
+          ✓ {question.position}. <MathText text={question.prompt} />
         </span>
         <span className="result-answer">{chosen?.label}</span>
       </button>
-      {open && <p className="result-explanation">{question.explanation}</p>}
+      {open && (
+        <p className="result-explanation">
+          <MathText text={question.explanation} />
+        </p>
+      )}
     </li>
   );
 }

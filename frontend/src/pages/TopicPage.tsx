@@ -1,9 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import Markdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { quizApi, type TopicDetail } from '../quiz/api';
 import { PracticeQuiz } from '../quiz/PracticeQuiz';
+import { MarkdownContent } from '../shared/MarkdownContent';
 
 /** Pulls the video ID out of a YouTube watch or short link, e.g.
  *  "https://www.youtube.com/watch?v=ID" or "https://youtu.be/ID". */
@@ -81,7 +80,7 @@ export function TopicPage() {
 
       {topic.content && (
         <div className="course-content-body">
-          <Markdown remarkPlugins={[remarkGfm]}>{topic.content}</Markdown>
+          <MarkdownContent content={topic.content} />
         </div>
       )}
 

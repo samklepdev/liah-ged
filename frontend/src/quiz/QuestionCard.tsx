@@ -1,4 +1,5 @@
 import type { QuizQuestion } from './api';
+import { MathText } from './MathText';
 
 export function QuestionCard({
   question,
@@ -12,7 +13,9 @@ export function QuestionCard({
   return (
     <div className="question-card">
       <p className="question-module">{question.moduleTitle}</p>
-      <p className="question-prompt">{question.prompt}</p>
+      <p className="question-prompt">
+        <MathText text={question.prompt} />
+      </p>
 
       <ul className="option-list">
         {question.options.map((o) => (
@@ -26,7 +29,9 @@ export function QuestionCard({
                 onChange={() => onSelect(o.id)}
               />
               <span className="option-label">{o.label}</span>
-              <span>{o.body}</span>
+              <span>
+                <MathText text={o.body} />
+              </span>
             </label>
           </li>
         ))}

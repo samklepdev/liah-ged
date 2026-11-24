@@ -1,8 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router';
-import Markdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
 import { quizApi, type CourseDetail } from '../quiz/api';
+import { MarkdownContent } from '../shared/MarkdownContent';
 
 type State =
   | { kind: 'ready'; slug: string; course: CourseDetail }
@@ -56,7 +55,7 @@ export function CourseContentPage() {
 
       {course.content && (
         <div className="course-content-body">
-          <Markdown remarkPlugins={[remarkGfm]}>{course.content}</Markdown>
+          <MarkdownContent content={course.content} />
         </div>
       )}
 
