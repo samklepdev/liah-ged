@@ -1,8 +1,14 @@
 import {
   assertNoLeakedQuestions,
+  formatAnswerChoices,
+  formatFillInTheBlankItems,
+  formatNumberedParagraphs,
+  formatSteps,
   isQuizNoiseLine,
   salvageQuizWidgetQuestion,
   stripCaptionInstructions,
+  stripImagePlaceholders,
+  stripOrphanedSourceCredits,
   stripVideoReferences,
   toParagraphs,
 } from './ged-content.ts';
@@ -114,6 +120,14 @@ function cleanParagraph(innerHtml: string): string | null {
  *  content entirely rather than kept as text. */
 const VIDEO_LINK_RE = /<a href="([^"]+)">\s*<b>\s*Watch video\s*<\/b>/i;
 
+/** Topic headings whose entire topic — not just its content — is dropped.
+ *  Unlike the scraper-artifact strips above, these are real authored
+ *  headings in the PDF; they're excluded by product decision rather than
+ *  because they're noise, so each one is named explicitly. "Disclaimer" is
+ *  the boilerplate note about taking the GED in Spanish, repeated verbatim
+ *  across several grammar lessons. */
+const DROPPED_TOPIC_TITLES = new Set(['Disclaimer']);
+
 /**
  * Splits a subject's pdftohtml output into one lesson per "Lesson N:"
  * heading, each broken further into one topic per bold+italic heading in
@@ -144,11 +158,24 @@ export function extractLessonTopics(
 
   const flushTopic = () => {
     if (!currentTopic || currentLessonTitle === null) return;
+    if (DROPPED_TOPIC_TITLES.has(currentTopic.title)) return;
     const isQuizTopic = (quizTitlesByLesson.get(currentLessonTitle) ?? []).includes(
       currentTopic.title,
     );
     const raw = currentTopic.paragraphs.join('\n\n');
-    const cleaned = isQuizTopic ? '' : stripCaptionInstructions(stripVideoReferences(toParagraphs(raw)));
+    const cleaned = isQuizTopic
+      ? ''
+      : formatFillInTheBlankItems(
+          formatAnswerChoices(
+            formatNumberedParagraphs(
+              formatSteps(
+                stripOrphanedSourceCredits(
+                  stripImagePlaceholders(stripCaptionInstructions(stripVideoReferences(toParagraphs(raw)))),
+                ),
+              ),
+            ),
+          ),
+        );
     const topics = lessons.get(currentLessonTitle)!;
     topics.push({
       title: currentTopic.title,

@@ -369,6 +369,16 @@
 }
 .question-prompt { font-weight: 600; font-size: 1.05rem; margin: 0 0 1rem; }
 
+.question-passage {
+  border-left: 3px solid var(--border);
+  padding: 0.1rem 0 0.1rem 1rem;
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.question-passage p { margin: 0 0 0.75rem; }
+.question-passage p:last-child { margin-bottom: 0; }
+
 .option-list {
   list-style: none; padding: 0; margin: 0;
   display: flex; flex-direction: column; gap: 0.5rem;

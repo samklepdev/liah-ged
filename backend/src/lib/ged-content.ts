@@ -68,11 +68,12 @@ export function salvageQuizWidgetQuestion(text: string): string | null {
 }
 
 /**
- * Drops "Video: <title>" lead-in paragraphs and "(no text content —
- * video or interactive topic)" placeholders entirely — pure scraper
- * artifacts — and unwraps a "Video Transcript(s) + <text>" label down to
- * just <text>, keeping the transcript itself since it's real lesson
- * content.
+ * Drops "Video: <title>" lead-in paragraphs, "(no text content — video or
+ * interactive topic)" placeholders, and a bare "Watch the <thing>!"
+ * call-to-action — all pure scraper artifacts, the last one being what's
+ * left of a button whose link didn't survive the PDF export — and unwraps a
+ * "Video Transcript(s) + <text>" label down to just <text>, keeping the
+ * transcript itself since it's real lesson content.
  */
 export function stripVideoReferences(text: string): string {
   return text
@@ -83,6 +84,7 @@ export function stripVideoReferences(text: string): string {
       if (transcriptMatch) return transcriptMatch[1]!.trim();
       if (/^video:\s*.+$/i.test(trimmed)) return '';
       if (/^\(no text content[^)]*\)$/i.test(trimmed)) return '';
+      if (/^watch the .+!$/i.test(trimmed)) return '';
       return paragraph;
     })
     .filter((paragraph) => paragraph.trim().length > 0)
@@ -92,10 +94,43 @@ export function stripVideoReferences(text: string): string {
 /** Drops paragraphs of closed-captions/subtitle-toggling instructions aimed
  *  at the video player's own UI chrome — not lesson content. */
 export function stripCaptionInstructions(text: string): string {
-  const noise = /subtitles?\/cc|auto-translate|closed captions?|settings gear icon/i;
+  const noise = /sub-?titles?\/cc|auto-translate|closed captions?|settings gear icon|enable .*sub-?titles?\?/i;
   return text
     .split('\n\n')
     .filter((paragraph) => !noise.test(paragraph))
+    .join('\n\n');
+}
+
+/** Drops a paragraph made up entirely of "■" glyphs — pdftohtml's fallback
+ *  for an embedded image/icon it can't extract as text (a banner graphic,
+ *  say), left behind as pure visual noise. A single "■" used inline as a
+ *  bullet (e.g. "■ Check for understanding") or standing in for a dropped
+ *  subscript/superscript glyph is left alone — only a paragraph of nothing
+ *  else is unambiguously a placeholder rather than real content. */
+export function stripImagePlaceholders(text: string): string {
+  return text
+    .split('\n\n')
+    .filter((paragraph) => !/^■+$/.test(paragraph.trim()))
+    .join('\n\n');
+}
+
+/**
+ * A "Source: <url>" line is normally a passage's own byline (e.g. "By
+ * Jessica Hullinger / Adapted from the week.com", or "Source of Passage:
+ * Newsla.Com" right before that passage's text) and is kept as real
+ * content. But a handful of these are the orphaned credit line for an
+ * image or diagram that didn't survive the PDF extraction — the image is
+ * gone, the credit remains, floating mid-lesson with no article of its own
+ * attached to it. Those are named explicitly here rather than matched by
+ * pattern, since a "Source:" line's legitimacy can't be told apart from its
+ * text alone — only from knowing there's no image behind it anymore.
+ */
+const ORPHANED_SOURCE_CREDITS = new Set(['Source: https://mimischeibe.com/']);
+
+export function stripOrphanedSourceCredits(text: string): string {
+  return text
+    .split('\n\n')
+    .filter((paragraph) => !ORPHANED_SOURCE_CREDITS.has(paragraph.trim()))
     .join('\n\n');
 }
 
@@ -129,6 +164,139 @@ export function toParagraphs(text: string): string {
   if (current.length > 0) paragraphs.push(current.join(' '));
 
   return paragraphs.join('\n\n');
+}
+
+const STEP_RE = /\bStep\s+\d+:/g;
+
+/**
+ * A "Step N:" walkthrough is sometimes scraped as one run-on paragraph —
+ * pdftohtml wraps its display lines with <br/> inside a single <p>, which
+ * toParagraphs then flattens back into flowing prose, same as it would for
+ * an ordinary wrapped sentence. Once a paragraph names two or more steps,
+ * put each on its own paragraph break so it renders as a list instead of a
+ * run-on sentence. Requiring 2+ matches avoids reformatting prose that
+ * merely mentions "Step 1:" once.
+ */
+export function formatSteps(text: string): string {
+  if ((text.match(STEP_RE) ?? []).length < 2) return text;
+  return text.replace(/\s*(Step\s+\d+:)/g, '\n\n$1').replace(/^\n\n/, '');
+}
+
+// A capital letter after "Paragraph N" tells a heading ("Paragraph 1 There
+// are...") apart from a sentence that merely refers to one ("purpose of
+// Paragraph 2 is...", which continues in lowercase).
+const PARAGRAPH_MARKER_RE = /\bParagraph\s+\d+\s+(?=[A-Z])/g;
+
+/**
+ * A worked example with multiple "Paragraph N <text>" sections — each
+ * followed by its own "Suggestion: <prompt>" — is sometimes scraped as one
+ * run-on paragraph, same root cause as formatSteps. Once a paragraph names
+ * two or more of these sections, break it apart so each paragraph and its
+ * suggestion render as their own block instead of a run-on sentence.
+ */
+export function formatNumberedParagraphs(text: string): string {
+  if ((text.match(PARAGRAPH_MARKER_RE) ?? []).length < 2) return text;
+  return text
+    .replace(/\s*(Paragraph\s+\d+\s+)(?=[A-Z])/g, '\n\n$1')
+    .replace(/\s*(Suggestion:)/g, '\n\n$1')
+    .replace(/^\n\n/, '');
+}
+
+const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+/** Finds a run of lettered answer options (A., B., C., D., optionally E.)
+ *  starting at or after `fromIndex`, each one found strictly after the
+ *  previous — never out of order, never skipping a letter. Returns the
+ *  start index of every option found, or null if fewer than the four
+ *  required (A–D) are present. */
+function findOptionMarkers(text: string, fromIndex: number): number[] | null {
+  const positions: number[] = [];
+  let searchFrom = fromIndex;
+  for (const letter of OPTION_LETTERS) {
+    const match = new RegExp(`\\b${letter}\\.\\s`).exec(text.slice(searchFrom));
+    if (!match) break;
+    positions.push(searchFrom + match.index);
+    searchFrom += match.index + match[0].length;
+  }
+  return positions.length >= 4 ? positions : null;
+}
+
+/**
+ * A multiple-choice "QUESTION:" is sometimes scraped as one run-on paragraph
+ * with its lettered options packed onto the same line — same root cause as
+ * formatSteps: pdftohtml's <br/>-wrapped lines get flattened back into
+ * flowing prose. Once a paragraph contains a QUESTION stem followed by a
+ * run of A./B./C./D.(/E.) options, put the stem and each option on its own
+ * paragraph so they render as a list instead of a run-on sentence. Text
+ * before the stem (the passage) and after the last option (follow-up prose)
+ * are left attached to their nearest paragraph.
+ */
+export function formatAnswerChoices(text: string): string {
+  return text
+    .split('\n\n')
+    .map((paragraph) => {
+      const questionMatch = /\bQUESTION\s*:/.exec(paragraph);
+      if (!questionMatch) return paragraph;
+      const firstOption = new RegExp(`\\b${OPTION_LETTERS[0]}\\.\\s`).exec(
+        paragraph.slice(questionMatch.index),
+      );
+      if (!firstOption) return paragraph;
+      const optionsStart = questionMatch.index + firstOption.index;
+      const positions = findOptionMarkers(paragraph, optionsStart);
+      if (!positions) return paragraph;
+
+      const stem = paragraph.slice(0, positions[0]!).trim();
+      const options = positions.map((start, i) =>
+        paragraph.slice(start, positions[i + 1] ?? paragraph.length).trim(),
+      );
+      return [stem, ...options].join('\n\n');
+    })
+    .join('\n\n');
+}
+
+const NUMBERED_ITEM_NUMBERS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+/** Finds a strict run of "N. " item markers starting at 1, each one found
+ *  strictly after the previous — never out of order, never skipping a
+ *  number. Returns null if fewer than 3 are present. */
+function findNumberedItemMarkers(text: string, fromIndex: number): number[] | null {
+  const positions: number[] = [];
+  let searchFrom = fromIndex;
+  for (const n of NUMBERED_ITEM_NUMBERS) {
+    const match = new RegExp(`\\b${n}\\.\\s`).exec(text.slice(searchFrom));
+    if (!match) break;
+    positions.push(searchFrom + match.index);
+    searchFrom += match.index + match[0].length;
+  }
+  return positions.length >= 3 ? positions : null;
+}
+
+/**
+ * A "fill in the blank" exercise's numbered sentences (1. ... 2. ... 3.
+ * ...) is sometimes scraped as one run-on paragraph, same root cause as
+ * formatSteps/formatAnswerChoices. Plain "N." numbering is too generic a
+ * pattern to split on by itself — it also turns up in decimals, page
+ * references, and ordinary prose — so this only acts within a paragraph
+ * that names the exercise ("fill in the blank") and finds a strict run of
+ * markers starting at 1.
+ */
+export function formatFillInTheBlankItems(text: string): string {
+  return text
+    .split('\n\n')
+    .map((paragraph) => {
+      if (!/fill in the blank/i.test(paragraph)) return paragraph;
+      const firstMarker = /\b1\.\s/.exec(paragraph);
+      if (!firstMarker) return paragraph;
+      const positions = findNumberedItemMarkers(paragraph, firstMarker.index);
+      if (!positions) return paragraph;
+
+      const stem = paragraph.slice(0, positions[0]!).trim();
+      const items = positions.map((start, i) =>
+        paragraph.slice(start, positions[i + 1] ?? paragraph.length).trim(),
+      );
+      return [stem, ...items].join('\n\n');
+    })
+    .join('\n\n');
 }
 
 /** How far past a matched prompt to look for one of its own options, when

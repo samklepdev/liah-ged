@@ -10,11 +10,29 @@ export function QuestionCard({
   selectedOptionId: string | undefined;
   onSelect: (optionId: string) => void;
 }) {
+  // A prompt that quotes a reading passage carries it as leading paragraphs,
+  // one per line, with the actual question as the last line — e.g. "Please
+  // read the article below...\n1) ...\n2) ...\nQUESTION: ...". Set the
+  // passage apart from the question itself so the two don't read as one
+  // undifferentiated block of text.
+  const paragraphs = question.prompt.split('\n').filter((line) => line.trim().length > 0);
+  const promptText = paragraphs[paragraphs.length - 1]!;
+  const passageParagraphs = paragraphs.slice(0, -1);
+
   return (
     <div className="question-card">
       <p className="question-module">{question.moduleTitle}</p>
+      {passageParagraphs.length > 0 && (
+        <div className="question-passage">
+          {passageParagraphs.map((paragraph, i) => (
+            <p key={i}>
+              <MathText text={paragraph} />
+            </p>
+          ))}
+        </div>
+      )}
       <p className="question-prompt">
-        <MathText text={question.prompt} />
+        <MathText text={promptText} />
       </p>
 
       <ul className="option-list">
