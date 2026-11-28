@@ -1,5 +1,6 @@
 import type { QuizQuestion } from './api';
 import { MathText } from './MathText';
+import { splitPrompt } from './promptFormat';
 
 export function QuestionCard({
   question,
@@ -10,14 +11,7 @@ export function QuestionCard({
   selectedOptionId: string | undefined;
   onSelect: (optionId: string) => void;
 }) {
-  // A prompt that quotes a reading passage carries it as leading paragraphs,
-  // one per line, with the actual question as the last line — e.g. "Please
-  // read the article below...\n1) ...\n2) ...\nQUESTION: ...". Set the
-  // passage apart from the question itself so the two don't read as one
-  // undifferentiated block of text.
-  const paragraphs = question.prompt.split('\n').filter((line) => line.trim().length > 0);
-  const promptText = paragraphs[paragraphs.length - 1]!;
-  const passageParagraphs = paragraphs.slice(0, -1);
+  const { passage: passageParagraphs, question: promptText } = splitPrompt(question.prompt);
 
   return (
     <div className="question-card">

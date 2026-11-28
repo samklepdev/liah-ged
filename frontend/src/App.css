@@ -450,6 +450,8 @@ button.primary { padding: 0.6rem 1rem; border-radius: 0.5rem; cursor: pointer; }
 .result-q { font-weight: 600; font-size: 0.95rem; margin: 0 0 0.3rem; }
 .result-line { font-size: 0.86rem; margin: 0 0 0.2rem; }
 .result-explanation { font-size: 0.86rem; opacity: 0.85; margin: 0.35rem 0 0.4rem; }
+.result-explanation p { margin: 0 0 0.5rem; }
+.result-explanation p:last-child { margin-bottom: 0; }
 
 .result-module {
   display: inline-block; padding: 0.15rem 0.5rem;
