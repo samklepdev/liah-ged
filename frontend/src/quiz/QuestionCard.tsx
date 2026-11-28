@@ -1,5 +1,6 @@
 import type { QuizQuestion } from './api';
 import { MathText } from './MathText';
+import { splitPrompt } from './promptFormat';
 
 export function QuestionCard({
   question,
@@ -10,11 +11,22 @@ export function QuestionCard({
   selectedOptionId: string | undefined;
   onSelect: (optionId: string) => void;
 }) {
+  const { passage: passageParagraphs, question: promptText } = splitPrompt(question.prompt);
+
   return (
     <div className="question-card">
       <p className="question-module">{question.moduleTitle}</p>
+      {passageParagraphs.length > 0 && (
+        <div className="question-passage">
+          {passageParagraphs.map((paragraph, i) => (
+            <p key={i}>
+              <MathText text={paragraph} />
+            </p>
+          ))}
+        </div>
+      )}
       <p className="question-prompt">
-        <MathText text={question.prompt} />
+        <MathText text={promptText} />
       </p>
 
       <ul className="option-list">

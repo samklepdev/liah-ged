@@ -24,6 +24,22 @@ test('extractLessonTopics splits a lesson into one topic per bold+italic heading
   assert.equal(topics[1]!.content, '**Passage** — a section of text.');
 });
 
+test('extractLessonTopics drops the Disclaimer topic entirely, not just its content', () => {
+  const html = page(
+    '<b>Lesson 1: Verb Tenses</b>',
+    '<i><b>In this lesson…</b></i>',
+    'You will learn about verb tenses.',
+    '<i><b>Disclaimer</b></i>',
+    'This course is primarily based on the English language.',
+    '<i><b>Importance of Tenses</b></i>',
+    'Verbs change form to show when something happens.',
+  );
+
+  const lessons = extractLessonTopics(html);
+  const topics = lessons.get('Lesson 1: Verb Tenses')!;
+  assert.deepEqual(topics.map((t) => t.title), ['In this lesson…', 'Importance of Tenses']);
+});
+
 test('extractLessonTopics keeps two topics with the same heading title as separate entries', () => {
   const html = page(
     '<b>Lesson 1: Vocabulary Questions</b>',

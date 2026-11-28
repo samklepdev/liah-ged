@@ -1,15 +1,33 @@
 import { useState } from 'react';
 import type { GradedQuestion } from './api';
 import { MathText } from './MathText';
+import { MultilineText } from './MultilineText';
+import { splitPrompt } from './promptFormat';
+
+function QuestionPassage({ prompt }: { prompt: string }) {
+  const { passage } = splitPrompt(prompt);
+  if (passage.length === 0) return null;
+  return (
+    <div className="question-passage">
+      {passage.map((paragraph, i) => (
+        <p key={i}>
+          <MathText text={paragraph} />
+        </p>
+      ))}
+    </div>
+  );
+}
 
 function MissedQuestion({ question }: { question: GradedQuestion }) {
   const chosen = question.options.find((o) => o.id === question.selectedOptionId);
   const correct = question.options.find((o) => o.isCorrect)!;
+  const { question: promptText } = splitPrompt(question.prompt);
 
   return (
     <li className="result-missed">
+      <QuestionPassage prompt={question.prompt} />
       <p className="result-q">
-        ✕ {question.position}. <MathText text={question.prompt} />
+        ✕ {question.position}. <MathText text={promptText} />
       </p>
       <p className="result-line">
         {chosen ? (
@@ -23,9 +41,7 @@ function MissedQuestion({ question }: { question: GradedQuestion }) {
       <p className="result-line">
         Correct is <strong>{correct.label}</strong> — <MathText text={correct.body} />
       </p>
-      <p className="result-explanation">
-        <MathText text={question.explanation} />
-      </p>
+      <MultilineText className="result-explanation" text={question.explanation} />
       <span className="result-module">{question.moduleTitle}</span>
     </li>
   );
@@ -34,12 +50,14 @@ function MissedQuestion({ question }: { question: GradedQuestion }) {
 function CorrectQuestion({ question }: { question: GradedQuestion }) {
   const [open, setOpen] = useState(false);
   const chosen = question.options.find((o) => o.id === question.selectedOptionId);
+  const { question: promptText } = splitPrompt(question.prompt);
 
   return (
     <li className="result-correct">
+      <QuestionPassage prompt={question.prompt} />
       <button type="button" className="result-toggle" onClick={() => setOpen(!open)}>
         <span>
-          ✓ {question.position}. <MathText text={question.prompt} />
+          ✓ {question.position}. <MathText text={promptText} />
         </span>
         <span className="result-answer">{chosen?.label}</span>
       </button>

@@ -1,14 +1,26 @@
 import { useState } from 'react';
 import type { PracticeQuestion } from './api';
 import { MathText } from './MathText';
+import { MultilineText } from './MultilineText';
+import { splitPrompt } from './promptFormat';
 
 function PracticeQuestionCard({ question }: { question: PracticeQuestion }) {
   const [answeredOptionId, setAnsweredOptionId] = useState<string | null>(null);
+  const { passage, question: promptText } = splitPrompt(question.prompt);
 
   return (
     <div className="question-card practice-question">
+      {passage.length > 0 && (
+        <div className="question-passage">
+          {passage.map((paragraph, i) => (
+            <p key={i}>
+              <MathText text={paragraph} />
+            </p>
+          ))}
+        </div>
+      )}
       <p className="question-prompt">
-        <MathText text={question.prompt} />
+        <MathText text={promptText} />
       </p>
       <ul className="option-list">
         {question.options.map((o) => {
@@ -43,9 +55,7 @@ function PracticeQuestionCard({ question }: { question: PracticeQuestion }) {
         })}
       </ul>
       {answeredOptionId !== null && (
-        <p className="result-explanation">
-          <MathText text={question.explanation} />
-        </p>
+        <MultilineText className="result-explanation" text={question.explanation} />
       )}
     </div>
   );
