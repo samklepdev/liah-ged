@@ -1201,18 +1201,16 @@ button.primary { padding: 0.6rem 1rem; border-radius: 0.5rem; cursor: pointer; }
 }
 
 .cert-face-seal {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: block;
   width: 2.75rem;
   height: 2.75rem;
+  line-height: 2.75rem;
   margin-bottom: 0.25rem;
   border-radius: 50%;
   border: 2px solid var(--accent);
   color: var(--accent);
   font-weight: 700;
   font-size: 1rem;
-  line-height: 1;
   text-align: center;
 }
 
