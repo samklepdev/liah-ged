@@ -33,12 +33,22 @@ export function buildCertificatePdf({
     .lineWidth(1)
     .stroke(GOLD);
 
-  doc.circle(width / 2, margin + 70, 28).lineWidth(2).stroke(GOLD);
+  const sealCenterY = margin + 70;
+  const sealWidth = 56;
+  const sealFontSize = 20;
+  doc.circle(width / 2, sealCenterY, 28).lineWidth(2).stroke(GOLD);
   doc
     .fillColor(GOLD)
     .font('Times-Bold')
-    .fontSize(20)
-    .text('LH', width / 2 - 28, margin + 60, { width: 56, align: 'center' });
+    .fontSize(sealFontSize)
+    // "LH" has no descenders, so PDFKit's full line height (which reserves
+    // descender space below the baseline) sits the glyphs noticeably above
+    // the circle's true center. Measured against the rendered glyph bounds
+    // (see git history) rather than derived from font metrics directly.
+    .text('LH', width / 2 - sealWidth / 2, sealCenterY - sealFontSize * 0.33, {
+      width: sealWidth,
+      align: 'center',
+    });
 
   doc
     .fillColor(NAVY)
