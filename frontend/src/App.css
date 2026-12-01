@@ -1212,6 +1212,8 @@ button.primary { padding: 0.6rem 1rem; border-radius: 0.5rem; cursor: pointer; }
   color: var(--accent);
   font-weight: 700;
   font-size: 1rem;
+  line-height: 1;
+  text-align: center;
 }
 
 .cert-face-kicker {
