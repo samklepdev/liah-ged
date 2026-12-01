@@ -57,7 +57,7 @@ async function makeSingleQuestionCourse(passScore = 1) {
   return { course: course!, question: question!, option: option! };
 }
 
-test('submitting an attempt that completes the last course issues a certificate', async () => {
+test('submitting an attempt that completes the last course makes the certificate claimable', async () => {
   const { cookie } = await registerTestUser(server.baseUrl, 'SubmitGraduate');
   const { course, question, option } = await makeSingleQuestionCourse(1);
 
@@ -82,8 +82,16 @@ test('submitting an attempt that completes the last course issues a certificate'
   const certRes = await fetch(`${server.baseUrl}/api/v1/certificates/me`, {
     headers: { Cookie: cookie },
   });
-  const certBody = (await certRes.json()) as { status: string };
-  assert.equal(certBody.status, 'issued');
+  const certBody = (await certRes.json()) as { status: string; eligible: boolean };
+  assert.equal(certBody.status, 'locked');
+  assert.equal(certBody.eligible, true);
+
+  const claimRes = await fetch(`${server.baseUrl}/api/v1/certificates/claim`, {
+    method: 'POST',
+    headers: { Cookie: cookie },
+  });
+  const claimBody = (await claimRes.json()) as { status: string };
+  assert.equal(claimBody.status, 'issued');
 });
 
 test('submitting an attempt that does not complete every course leaves the certificate locked', async () => {

@@ -4,8 +4,10 @@ import { buildCertificatePdf } from '../lib/certificate-pdf.ts';
 import {
   checkAndIssueCertificate,
   findCertificateById,
+  findCertificateByUserId,
   findCertificateByVerificationId,
   getEligibilitySummary,
+  getSubjectProgress,
 } from '../models/certificate.model.ts';
 import { findUserById } from '../models/user.model.ts';
 
@@ -18,23 +20,50 @@ function recipientName(user: {
   return name || user.username;
 }
 
+async function lockedStatus(userId: string) {
+  const [{ totalCourses, passedCourses, eligible }, subjects] = await Promise.all([
+    getEligibilitySummary(userId),
+    getSubjectProgress(userId),
+  ]);
+  return {
+    status: 'locked' as const,
+    subjects,
+    remainingCourses: totalCourses - passedCourses,
+    totalCourses,
+    eligible,
+  };
+}
+
+function issuedStatus(certificate: { id: string; verificationId: string; issuedAt: Date }) {
+  return {
+    status: 'issued' as const,
+    certificate: {
+      id: certificate.id,
+      verificationId: certificate.verificationId,
+      issuedAt: certificate.issuedAt,
+    },
+  };
+}
+
+/** Read-only: reports status without issuing. Issuing is POST /certificates/claim. */
 export async function getMine(req: Request, res: Response): Promise<void> {
+  const userId = req.user!.id;
+  const existing = await findCertificateByUserId(userId);
+  if (existing) {
+    res.json(issuedStatus(existing));
+    return;
+  }
+  res.json(await lockedStatus(userId));
+}
+
+export async function claim(req: Request, res: Response): Promise<void> {
   const userId = req.user!.id;
   const issued = await checkAndIssueCertificate(userId);
   if (issued) {
-    res.json({
-      status: 'issued',
-      certificate: {
-        id: issued.id,
-        verificationId: issued.verificationId,
-        issuedAt: issued.issuedAt,
-      },
-    });
+    res.json(issuedStatus(issued));
     return;
   }
-
-  const { totalCourses, passedCourses } = await getEligibilitySummary(userId);
-  res.json({ status: 'locked', remainingCourses: totalCourses - passedCourses, totalCourses });
+  res.status(403).json({ error: 'All subjects are not yet complete' });
 }
 
 export async function download(req: Request, res: Response): Promise<void> {

@@ -5,6 +5,7 @@ import { LoginForm } from './auth/LoginForm';
 import { useAuth } from './auth/useAuth';
 import { AdminCoursesPage } from './pages/admin/AdminCoursesPage';
 import { AdminUsersPage } from './pages/admin/AdminUsersPage';
+import { CertificatePage } from './pages/CertificatePage';
 import { CourseContentPage } from './pages/CourseContentPage';
 import { MasteringGedTestPage } from './pages/MasteringGedTestPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -90,6 +91,7 @@ export function AppRouter() {
           <Route path="/courses/:slug/results/:attemptId" element={<ResultsPage />} />
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/progress" element={<ProgressPage />} />
+          <Route path="/certificate" element={<CertificatePage />} />
           <Route
             path="/admin/users"
             element={
