@@ -1,5 +1,6 @@
 import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
+import { eq } from 'drizzle-orm';
 import { resetDb, closeDb } from '../test/helpers/db.ts';
 import { db } from '../db/index.ts';
 import { attempts, courses, subjects } from './schema.ts';
@@ -8,6 +9,7 @@ import {
   checkAndIssueCertificate,
   findCertificateByUserId,
   getEligibilitySummary,
+  getSubjectProgress,
 } from './certificate.model.ts';
 
 before(async () => {
@@ -38,6 +40,21 @@ async function makeSubjectWithCourse(passScore = 8) {
       questionCount: 10,
     })
     .returning();
+  return { subject: subject!, course: course! };
+}
+
+async function addCourseToSubject(subjectId: string, passScore = 8) {
+  const [course] = await db
+    .insert(courses)
+    .values({
+      subjectId,
+      position: 2,
+      slug: `course-${Date.now()}-${Math.random()}`,
+      title: 'Second Course',
+      passScore,
+      questionCount: 10,
+    })
+    .returning();
   return course!;
 }
 
@@ -53,7 +70,7 @@ test('getEligibilitySummary: not eligible with zero active courses', async () =>
 
 test('getEligibilitySummary: not eligible until every course is passed', async () => {
   const user = await createUser('Partial', 'Progress', 'hash', 'user', false);
-  const courseA = await makeSubjectWithCourse(8);
+  const { course: courseA } = await makeSubjectWithCourse(8);
   await makeSubjectWithCourse(8); // courseB — never attempted
   await submitScore(user.id, courseA.id, 9);
 
@@ -65,8 +82,8 @@ test('getEligibilitySummary: not eligible until every course is passed', async (
 
 test('getEligibilitySummary: eligible once every active course meets its passScore', async () => {
   const user = await createUser('All', 'Passed', 'hash', 'user', false);
-  const courseA = await makeSubjectWithCourse(8);
-  const courseB = await makeSubjectWithCourse(8);
+  const { course: courseA } = await makeSubjectWithCourse(8);
+  const { course: courseB } = await makeSubjectWithCourse(8);
   await submitScore(user.id, courseA.id, 9);
   await submitScore(user.id, courseB.id, 8);
 
@@ -84,7 +101,7 @@ test('checkAndIssueCertificate: issues nothing when not yet eligible', async () 
 
 test('checkAndIssueCertificate: issues a certificate once eligible, and is idempotent', async () => {
   const user = await createUser('Graduate', 'Student', 'hash', 'user', false);
-  const course = await makeSubjectWithCourse(8);
+  const { course } = await makeSubjectWithCourse(8);
   await submitScore(user.id, course.id, 9);
 
   const first = await checkAndIssueCertificate(user.id);
@@ -96,4 +113,43 @@ test('checkAndIssueCertificate: issues a certificate once eligible, and is idemp
 
   const stored = await findCertificateByUserId(user.id);
   assert.equal(stored!.id, first!.id);
+});
+
+test('getSubjectProgress: a subject with no attempts is not passed', async () => {
+  const user = await createUser('Subject', 'NoAttempts', 'hash', 'user', false);
+  const { subject } = await makeSubjectWithCourse(8);
+
+  const progress = await getSubjectProgress(user.id);
+  assert.deepEqual(progress, [{ slug: subject.slug, title: subject.title, passed: false }]);
+});
+
+test('getSubjectProgress: a subject is only passed when every one of its courses is passed', async () => {
+  const user = await createUser('Subject', 'Partial', 'hash', 'user', false);
+  const { subject, course: courseA } = await makeSubjectWithCourse(8);
+  const courseB = await addCourseToSubject(subject.id, 8);
+  await submitScore(user.id, courseA.id, 9);
+  // courseB never attempted
+
+  const progress = await getSubjectProgress(user.id);
+  assert.deepEqual(progress, [{ slug: subject.slug, title: subject.title, passed: false }]);
+
+  await submitScore(user.id, courseB.id, 8);
+  const progressAfter = await getSubjectProgress(user.id);
+  assert.deepEqual(progressAfter, [{ slug: subject.slug, title: subject.title, passed: true }]);
+});
+
+test('getSubjectProgress: returns one row per active-course subject, sorted by title', async () => {
+  const user = await createUser('Subject', 'Multiple', 'hash', 'user', false);
+  const { subject: subjectB, course: courseB } = await makeSubjectWithCourse(8);
+  await db.update(subjects).set({ title: 'B Subject' }).where(eq(subjects.id, subjectB.id));
+  const { subject: subjectA, course: courseA } = await makeSubjectWithCourse(8);
+  await db.update(subjects).set({ title: 'A Subject' }).where(eq(subjects.id, subjectA.id));
+  await submitScore(user.id, courseA.id, 9);
+  await submitScore(user.id, courseB.id, 2);
+
+  const progress = await getSubjectProgress(user.id);
+  assert.deepEqual(progress, [
+    { slug: subjectA.slug, title: 'A Subject', passed: true },
+    { slug: subjectB.slug, title: 'B Subject', passed: false },
+  ]);
 });

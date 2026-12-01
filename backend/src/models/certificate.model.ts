@@ -1,7 +1,7 @@
 import { randomInt } from 'node:crypto';
 import { and, count, eq, max } from 'drizzle-orm';
 import { db } from '../db/index.ts';
-import { attempts, certificates, courses } from './schema.ts';
+import { attempts, certificates, courses, subjects } from './schema.ts';
 
 export type CertificateRow = {
   id: string;
@@ -34,6 +34,49 @@ async function countPassedActiveCourses(userId: string): Promise<number> {
     .groupBy(courses.id, courses.passScore);
 
   return rows.filter((r) => r.best !== null && Number(r.best) >= r.passScore).length;
+}
+
+export type SubjectProgress = { slug: string; title: string; passed: boolean };
+
+/**
+ * One row per subject that has at least one active course, each with
+ * whether this user has passed every one of that subject's active courses.
+ * Powers the certificate page's locked-state checklist — unlike
+ * `getEligibilitySummary`, this needs to say *which* subjects are done, not
+ * just a count.
+ */
+export async function getSubjectProgress(userId: string): Promise<SubjectProgress[]> {
+  const rows = await db
+    .select({
+      subjectId: subjects.id,
+      subjectSlug: subjects.slug,
+      subjectTitle: subjects.title,
+      passScore: courses.passScore,
+      best: max(attempts.score),
+    })
+    .from(subjects)
+    .innerJoin(courses, and(eq(courses.subjectId, subjects.id), eq(courses.isActive, true)))
+    .leftJoin(attempts, and(eq(attempts.courseId, courses.id), eq(attempts.userId, userId)))
+    .groupBy(subjects.id, subjects.slug, subjects.title, courses.id, courses.passScore);
+
+  const bySubject = new Map<string, { slug: string; title: string; allPassed: boolean }>();
+  for (const row of rows) {
+    const coursePassed = row.best !== null && Number(row.best) >= row.passScore;
+    const existing = bySubject.get(row.subjectId);
+    if (existing) {
+      existing.allPassed = existing.allPassed && coursePassed;
+    } else {
+      bySubject.set(row.subjectId, {
+        slug: row.subjectSlug,
+        title: row.subjectTitle,
+        allPassed: coursePassed,
+      });
+    }
+  }
+
+  return [...bySubject.values()]
+    .map((s) => ({ slug: s.slug, title: s.title, passed: s.allPassed }))
+    .sort((a, b) => a.title.localeCompare(b.title));
 }
 
 /**
