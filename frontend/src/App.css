@@ -1245,3 +1245,68 @@ button.primary { padding: 0.6rem 1rem; border-radius: 0.5rem; cursor: pointer; }
   color: var(--text);
   opacity: 0.75;
 }
+
+.certificate-page {
+  text-align: center;
+}
+
+.certificate-lead {
+  font-size: 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.certificate-subject-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 20rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  text-align: left;
+}
+
+.certificate-subject-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.95rem;
+}
+
+.certificate-subject-list li.passed {
+  color: var(--success);
+}
+
+.certificate-subject-list li.pending {
+  opacity: 0.6;
+}
+
+.certificate-issued {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.cert-claim-button {
+  display: inline-block;
+  padding: 0.65rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--on-accent);
+  background: var(--accent);
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+
+.cert-claim-button:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.cert-claim-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
