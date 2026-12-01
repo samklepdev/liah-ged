@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { NavLink, useLocation } from 'react-router';
-import { BookIcon, ChartIcon, ChevronRightIcon, ClipboardIcon, SubjectIcon } from './icons';
+import { AwardIcon, BookIcon, ChartIcon, ChevronRightIcon, ClipboardIcon, SubjectIcon } from './icons';
 import { hasPassed } from '../quiz/passed';
 import { quizApi, type CourseSummary, type CourseTopicSummary } from '../quiz/api';
 import type { SubjectNavState } from './useSubjectNav';
@@ -179,6 +179,13 @@ export function SidebarNav({
           <NavLink to="/progress" onClick={onNavigate} className={itemClass}>
             <ChartIcon className="nav-icon" />
             <span className="nav-label">My Progress</span>
+          </NavLink>
+        </li>
+
+        <li>
+          <NavLink to="/certificate" onClick={onNavigate} className={itemClass}>
+            <AwardIcon className="nav-icon" />
+            <span className="nav-label">Certificate</span>
           </NavLink>
         </li>
 

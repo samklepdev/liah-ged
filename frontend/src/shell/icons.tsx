@@ -125,6 +125,15 @@ export function ChartIcon({ className }: IconProps) {
   );
 }
 
+export function AwardIcon({ className }: IconProps) {
+  return (
+    <svg {...base} className={className}>
+      <circle cx="12" cy="9" r="5.5" />
+      <path d="M8.5 13.5L7 21l5-2.5L17 21l-1.5-7.5" />
+    </svg>
+  );
+}
+
 export function VideoIcon({ className }: IconProps) {
   return (
     <svg {...base} className={className}>
