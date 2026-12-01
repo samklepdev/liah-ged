@@ -1,40 +1,35 @@
-import { certificatesApi, type CertificateStatus } from './api';
+import { Link } from 'react-router';
+import type { CertificateStatus } from './api';
 
 export function CertificateCard({ status }: { status: CertificateStatus }) {
   if (status.status === 'issued') {
-    const { certificate } = status;
     return (
-      <div className="cert-card cert-card-issued">
+      <Link to="/certificate" className="cert-card cert-card-issued">
         <span className="brand-seal cert-card-seal" aria-hidden="true">
           LH
         </span>
         <div>
           <h3>Diploma Certificate</h3>
-          <p>
-            Verification ID: <code>{certificate.verificationId}</code>
-          </p>
-          <a className="cert-card-download" href={certificatesApi.downloadUrl(certificate.id)}>
-            Download certificate
-          </a>
+          <p>Certificate earned — view your certificate.</p>
         </div>
-      </div>
+      </Link>
     );
   }
 
-  const label =
-    status.remainingCourses === 1
-      ? '1 subject remaining'
-      : `${status.remainingCourses} subjects remaining`;
+  const passed = status.subjects.filter((s) => s.passed).length;
+  const total = status.subjects.length;
 
   return (
-    <div className="cert-card cert-card-locked">
+    <Link to="/certificate" className="cert-card cert-card-locked">
       <span className="brand-seal cert-card-seal" aria-hidden="true">
         LH
       </span>
       <div>
         <h3>Diploma Certificate</h3>
-        <p>{label} before your certificate unlocks.</p>
+        <p>
+          {passed} of {total} subjects complete — view your certificate.
+        </p>
       </div>
-    </div>
+    </Link>
   );
 }
