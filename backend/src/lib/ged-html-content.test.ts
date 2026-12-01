@@ -24,6 +24,18 @@ test('extractLessonTopics splits a lesson into one topic per bold+italic heading
   assert.equal(topics[1]!.content, '**Passage** — a section of text.');
 });
 
+test('extractLessonTopics decodes a decimal-34 quote entity to a literal double quote', () => {
+  const html = page(
+    '<b>Lesson 1: Vocabulary Questions</b>',
+    '<i><b>In this lesson…</b></i>',
+    'He called them &#34;Indians.&#34;',
+  );
+
+  const lessons = extractLessonTopics(html);
+  const topics = lessons.get('Lesson 1: Vocabulary Questions')!;
+  assert.equal(topics[0]!.content, 'He called them "Indians."');
+});
+
 test('extractLessonTopics drops the Disclaimer topic entirely, not just its content', () => {
   const html = page(
     '<b>Lesson 1: Verb Tenses</b>',
@@ -181,4 +193,16 @@ test('extractLessonTopics leaves videoUrl null for a topic with no video link', 
   const lessons = extractLessonTopics(html);
   const [topic] = lessons.get('Lesson 1: Vocabulary Questions')!;
   assert.equal(topic!.videoUrl, null);
+});
+
+test('extractLessonTopics applies a known video URL override for a topic with no link in the PDF', () => {
+  const html = page(
+    '<b>Lesson 1: The Progressive Era</b>',
+    '<i><b>The Progressives – Video</b></i>',
+    'Learn more about the Progressive Era.',
+  );
+
+  const lessons = extractLessonTopics(html);
+  const [topic] = lessons.get('Lesson 1: The Progressive Era')!;
+  assert.equal(topic!.videoUrl, 'https://www.youtube.com/watch?v=zGhsN9NmJh8');
 });

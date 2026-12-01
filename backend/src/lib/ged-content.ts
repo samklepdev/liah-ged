@@ -14,10 +14,12 @@ export function isQuizNoiseLine(line: string): boolean {
   if (/^Practice Question \d+/.test(t)) return true;
   if (/^[a-fA-F]\)/.test(t)) return true; // option letters go up to f) on some entries
   if (/\(correct\)/i.test(t)) return true;
-  if (/^Explanation:?/i.test(t)) return true;
-  // A literal "Question:" label marks an embedded practice-quiz stem — real
-  // teaching prose describes a question, it never labels itself this way.
-  if (/\bQuestion:/.test(t)) return true;
+  // The math dump's "Explanation:" entries are their own <p>, colon directly
+  // after the word (e.g. "Explanation: Answer: d) ..."). Requiring the colon
+  // right there — not just "Explanation" as the first word — keeps this from
+  // also catching a worked example's own concluding sentence, e.g.
+  // "Explanation and Answer: To answer the question, let's follow...".
+  if (/^Explanation:/i.test(t)) return true;
 
   const chromePhrases = [
     'Quiz Summary',
@@ -72,15 +74,20 @@ export function salvageQuizWidgetQuestion(text: string): string | null {
  * interactive topic)" placeholders, and a bare "Watch the <thing>!"
  * call-to-action — all pure scraper artifacts, the last one being what's
  * left of a button whose link didn't survive the PDF export — and unwraps a
- * "Video Transcript(s) + <text>" label down to just <text>, keeping the
- * transcript itself since it's real lesson content.
+ * "Video Transcript(s) + <text>" or "Speech Transcript + <text>" label down
+ * to just <text>, keeping the transcript itself since it's real lesson
+ * content. A label can also carry its own title before the "+", e.g. "Video
+ * Transcript: How To Find Facts In Text? + <text>" — that title is dropped
+ * along with the label, since the topic heading already names the video.
  */
 export function stripVideoReferences(text: string): string {
   return text
     .split('\n\n')
     .map((paragraph) => {
       const trimmed = paragraph.trim();
-      const transcriptMatch = /^video transcripts?\s*\+\s*([\s\S]*)$/i.exec(trimmed);
+      const transcriptMatch = /^(?:video|speech)\s+transcripts?\s*(?::[^+]*)?\+\s*([\s\S]*)$/i.exec(
+        trimmed,
+      );
       if (transcriptMatch) return transcriptMatch[1]!.trim();
       if (/^video:\s*.+$/i.test(trimmed)) return '';
       if (/^\(no text content[^)]*\)$/i.test(trimmed)) return '';
@@ -114,6 +121,15 @@ export function stripImagePlaceholders(text: string): string {
     .join('\n\n');
 }
 
+/** Fixes "■F" / "■C" back to "°F" / "°C" — pdftohtml drops the degree sign
+ *  glyph right before a temperature unit letter and leaves "■" in its place.
+ *  Restricted to this exact context (■ directly followed by F or C) so it
+ *  doesn't touch an unrelated "■" standing in for some other dropped glyph,
+ *  like the "2" in a "CO■" subscript. */
+export function fixDegreeGlyphs(text: string): string {
+  return text.replace(/■(?=[FC]\b)/g, '°');
+}
+
 /**
  * A "Source: <url>" line is normally a passage's own byline (e.g. "By
  * Jessica Hullinger / Adapted from the week.com", or "Source of Passage:
@@ -132,6 +148,85 @@ export function stripOrphanedSourceCredits(text: string): string {
     .split('\n\n')
     .filter((paragraph) => !ORPHANED_SOURCE_CREDITS.has(paragraph.trim()))
     .join('\n\n');
+}
+
+/**
+ * Restores a paragraph break the PDF itself flattens out of a handful of
+ * known passages — a video transcript rendered as one flattened paragraph
+ * (its <br/>s are just display-line wraps, not blank-line breaks) even
+ * though that same narrative appears earlier in the lesson as several proper
+ * paragraphs; a worked multiple-choice example whose answer-by-answer
+ * explanation runs straight into its last lettered option with nothing but
+ * a space; a transcript's own embedded mini-headings ("World War 1",
+ * "New borders bring new problems") that run straight into the sentence
+ * that follows them, with no bold/italic markup or break of their own
+ * surviving the PDF export; or a repeated "Which photo shows (N) <X>?"
+ * question-and-answer unit that only gets its own paragraph for the first
+ * repetition — purely by accident of a page break landing right after that
+ * one question — leaving the other repetitions flattened together. None of
+ * these can be detected generically —
+ * there's no marker inside the flattened text that says "a paragraph (or
+ * heading) ended here" — so, like ORPHANED_SOURCE_CREDITS, each known case
+ * is named explicitly: the exact sentence (or heading-plus-sentence) that
+ * starts a new paragraph everywhere else it appears in this PDF, or the
+ * explanation's own opening sentence for the worked example. Each anchor is
+ * only ever preceded by a mid-sentence space where the break is missing;
+ * where it's already paragraph-initial (preceded by "\n\n"), the
+ * replacement is a no-op.
+ */
+const KNOWN_PARAGRAPH_BREAK_ANCHORS = [
+  'One of the explorers was a man named Christopher Columbus.',
+  'In 1501–1502, another explorer named Amerigo Vespucci',
+  'A is not the main idea because the paragraph',
+  'The Progressive Era While segregation ruled in the South',
+  'World War 1 Meanwhile, there were problems in the rest of the world.',
+  'New borders bring new problems By late 1917, the Central Powers were losing the war.',
+  'The civil rights movement A few important events started the civil rights movement.',
+  'New civil rights laws On July 2, 1964, President Lyndon Johnson signed the Civil Rights Act.',
+  'The two superpowers World War 2 had destroyed cities and land in Europe and Japan.',
+  'The Cold War begins The two great nations began to compete for power in a long struggle known as the Cold War.',
+  'The wars in Korea and Vietnam The United States and the Soviet Union took the Cold War to Asia.',
+  'The end of the Cold War By the 1980s, many people were unhappy living under communism.',
+  'From Nomads to Civilizations The earliest humans appeared between 2 and 4 million years ago.',
+  'Mesopotamia Mesopotamia was also called the Fertile Crescent because the land was good for growing crops.',
+  'Nomads A nomadic Tuareg herder leads cattle to water.',
+  'Migrant workers Migrant workers in Europe and the United States are modern-day nomads.',
+  'Immigrants Immigrants are migrants who move to live in another country.',
+  'Refugees Some of you reading this came to the United States as refugees.',
+  'Push and pull When talking about migration, people sometimes use the term push and pull.',
+  'Which photo shows (2) migrant workers?',
+  'Which photo shows (3) immigrants?',
+  'That leaves (4) refugees.',
+];
+
+export function restoreKnownParagraphBreaks(text: string): string {
+  return KNOWN_PARAGRAPH_BREAK_ANCHORS.reduce(
+    (acc, anchor) => acc.replace(` ${anchor}`, `\n\n${anchor}`),
+    text,
+  );
+}
+
+/**
+ * Fixes a handful of known spots where a spoken-transcript list of items ran
+ * together with no punctuation at all — not just a missing paragraph break,
+ * but no commas between the items either, since the transcript is recording
+ * speech rather than a written, bulleted list. Each is named explicitly,
+ * same as KNOWN_PARAGRAPH_BREAK_ANCHORS, since there's no structural way to
+ * tell a run of unpunctuated proper nouns apart from ordinary prose.
+ */
+const KNOWN_TEXT_FIXES = new Map([
+  [
+    'Sumerians Akkadians Babylonians Assyrians After Mesopotamia,',
+    'Sumerians, Akkadians, Babylonians, and Assyrians.\n\nAfter Mesopotamia,',
+  ],
+]);
+
+export function applyKnownTextFixes(text: string): string {
+  let result = text;
+  for (const [broken, fixed] of KNOWN_TEXT_FIXES) {
+    result = result.replace(broken, fixed);
+  }
+  return result;
 }
 
 const LESSON_META_RE = /^\s*\d+\s+topics?\s*·\s*\d+\s+quizzes?\s*$/i;
@@ -182,6 +277,28 @@ export function formatSteps(text: string): string {
   return text.replace(/\s*(Step\s+\d+:)/g, '\n\n$1').replace(/^\n\n/, '');
 }
 
+const EXAMPLE_RE = /\bExample:/g;
+
+/**
+ * A tips list with a worked "Example:" after each tip is sometimes scraped
+ * as one run-on paragraph, same root cause as formatSteps. Unlike "Step N:",
+ * though, "Example:" also turns up legitimately inline within an
+ * already-correct bullet paragraph (e.g. "• Obelus (÷): ... Example:
+ * 12÷3=4"), where forcing a break would tear a bullet's own example off of
+ * it. So this only acts within a single paragraph that already contains 2+
+ * of its own "Example:" markers — a bullet item only ever has one — rather
+ * than across the whole text the way formatSteps does.
+ */
+export function formatExamples(text: string): string {
+  return text
+    .split('\n\n')
+    .map((paragraph) => {
+      if ((paragraph.match(EXAMPLE_RE) ?? []).length < 2) return paragraph;
+      return paragraph.replace(/\s*(Example:)/g, '\n\n$1').replace(/^\n\n/, '');
+    })
+    .join('\n\n');
+}
+
 // A capital letter after "Paragraph N" tells a heading ("Paragraph 1 There
 // are...") apart from a sentence that merely refers to one ("purpose of
 // Paragraph 2 is...", which continues in lowercase).
@@ -203,17 +320,30 @@ export function formatNumberedParagraphs(text: string): string {
 }
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'];
+const PAREN_OPTION_LETTERS = ['a', 'b', 'c', 'd', 'e'];
 
-/** Finds a run of lettered answer options (A., B., C., D., optionally E.)
- *  starting at or after `fromIndex`, each one found strictly after the
- *  previous — never out of order, never skipping a letter. Returns the
- *  start index of every option found, or null if fewer than the four
- *  required (A–D) are present. */
-function findOptionMarkers(text: string, fromIndex: number): number[] | null {
+// Matches the label "Question:"/"QUESTION:" (capitalized, as these PDFs
+// always write it when used as a stem marker) but deliberately not
+// all-lowercase "question:" — that case only ever turns up as an ordinary
+// word inside a sentence, e.g. "Answer this question: ...", where splitting
+// before it would cut the sentence in half rather than separate a stem.
+const QUESTION_LABEL_RE = /\bQUESTION\s*:|\bQuestion\s*:/;
+
+/** Finds a run of lettered answer options starting at or after `fromIndex`,
+ *  each one found strictly after the previous — never out of order, never
+ *  skipping a letter. `markerFor` builds the per-letter marker regex (e.g.
+ *  "A. " or "(a) "). Returns the start index of every option found, or null
+ *  if fewer than the four required are present. */
+function findOptionMarkers(
+  text: string,
+  fromIndex: number,
+  letters: string[],
+  markerFor: (letter: string) => RegExp,
+): number[] | null {
   const positions: number[] = [];
   let searchFrom = fromIndex;
-  for (const letter of OPTION_LETTERS) {
-    const match = new RegExp(`\\b${letter}\\.\\s`).exec(text.slice(searchFrom));
+  for (const letter of letters) {
+    const match = markerFor(letter).exec(text.slice(searchFrom));
     if (!match) break;
     positions.push(searchFrom + match.index);
     searchFrom += match.index + match[0].length;
@@ -222,35 +352,60 @@ function findOptionMarkers(text: string, fromIndex: number): number[] | null {
 }
 
 /**
- * A multiple-choice "QUESTION:" is sometimes scraped as one run-on paragraph
- * with its lettered options packed onto the same line — same root cause as
+ * A multiple-choice "Question:" (any case, e.g. "QUESTION:", "Question:",
+ * "QUESTION :") is sometimes scraped as one run-on paragraph with its
+ * lettered options packed onto the same line — same root cause as
  * formatSteps: pdftohtml's <br/>-wrapped lines get flattened back into
- * flowing prose. Once a paragraph contains a QUESTION stem followed by a
- * run of A./B./C./D.(/E.) options, put the stem and each option on its own
- * paragraph so they render as a list instead of a run-on sentence. Text
- * before the stem (the passage) and after the last option (follow-up prose)
- * are left attached to their nearest paragraph.
+ * flowing prose. Once a paragraph contains a question stem followed by a
+ * run of lettered options (A./B./C./D.(/E.), or (a)/(b)/(c)/(d)(/(e))), put
+ * the stem and each option on its own paragraph so they render as a list
+ * instead of a run-on sentence. The reading passage leading up to the
+ * question label is also split onto its own paragraph, separate from the
+ * stem itself — some passages already have a break there and this is a
+ * no-op for them, but others run the passage straight into the label with
+ * nothing but a space. Follow-up prose after the last option is left
+ * attached to it, since there's no structural marker for where that
+ * explanation begins.
  */
+function splitQuestionAndOptions(
+  paragraph: string,
+  letters: string[],
+  markerFor: (letter: string) => RegExp,
+): string {
+  const questionMatch = QUESTION_LABEL_RE.exec(paragraph);
+  if (!questionMatch) return paragraph;
+  const firstOption = markerFor(letters[0]!).exec(paragraph.slice(questionMatch.index));
+  if (!firstOption) return paragraph;
+  const optionsStart = questionMatch.index + firstOption.index;
+  const positions = findOptionMarkers(paragraph, optionsStart, letters, markerFor);
+  if (!positions) return paragraph;
+
+  const passage = paragraph.slice(0, questionMatch.index).trim();
+  const stem = paragraph.slice(questionMatch.index, positions[0]!).trim();
+  const options = positions.map((start, i) =>
+    paragraph.slice(start, positions[i + 1] ?? paragraph.length).trim(),
+  );
+  return [passage, stem, ...options].filter((part) => part.length > 0).join('\n\n');
+}
+
 export function formatAnswerChoices(text: string): string {
   return text
     .split('\n\n')
-    .map((paragraph) => {
-      const questionMatch = /\bQUESTION\s*:/.exec(paragraph);
-      if (!questionMatch) return paragraph;
-      const firstOption = new RegExp(`\\b${OPTION_LETTERS[0]}\\.\\s`).exec(
-        paragraph.slice(questionMatch.index),
-      );
-      if (!firstOption) return paragraph;
-      const optionsStart = questionMatch.index + firstOption.index;
-      const positions = findOptionMarkers(paragraph, optionsStart);
-      if (!positions) return paragraph;
+    .map((paragraph) =>
+      splitQuestionAndOptions(paragraph, OPTION_LETTERS, (letter) => new RegExp(`\\b${letter}\\.\\s`)),
+    )
+    .join('\n\n');
+}
 
-      const stem = paragraph.slice(0, positions[0]!).trim();
-      const options = positions.map((start, i) =>
-        paragraph.slice(start, positions[i + 1] ?? paragraph.length).trim(),
-      );
-      return [stem, ...options].join('\n\n');
-    })
+/** Same fix as formatAnswerChoices, for the other lettered-option style
+ *  these PDFs use for true/false and statement-evaluation questions: "(a)
+ *  ... (b) ... (c) ... (d)" instead of "A. B. C. D." */
+export function formatParentheticalAnswerChoices(text: string): string {
+  return text
+    .split('\n\n')
+    .map((paragraph) =>
+      splitQuestionAndOptions(paragraph, PAREN_OPTION_LETTERS, (letter) => new RegExp(`\\(${letter}\\)\\s`)),
+    )
     .join('\n\n');
 }
 

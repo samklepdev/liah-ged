@@ -254,18 +254,23 @@
 
 .course-content-body {
   margin: 1.5rem 0 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
 }
 
-.course-content-body p { margin: 0; line-height: 1.6; }
+.course-content-body p { margin: 1rem 0 0; line-height: 1.6; }
+.course-content-body p:first-child { margin-top: 0; }
 
 .course-content-body h2 { font-size: 1.3rem; margin: 1rem 0 0; }
 .course-content-body h3 { font-size: 1.1rem; margin: 0.75rem 0 0; }
 .course-content-body ul,
-.course-content-body ol { margin: 0; padding-left: 1.5rem; line-height: 1.6; }
+.course-content-body ol { margin: 1rem 0 0; padding-left: 1.5rem; line-height: 1.6; }
 .course-content-body li { margin: 0.25rem 0; }
+
+.course-content-body img {
+  display: block;
+  width: 100%;
+  margin: 1rem auto;
+  border-radius: 0.5rem;
+}
 
 .course-video-embed {
   position: relative;

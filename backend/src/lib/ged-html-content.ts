@@ -1,10 +1,15 @@
 import {
+  applyKnownTextFixes,
   assertNoLeakedQuestions,
   formatAnswerChoices,
+  formatExamples,
   formatFillInTheBlankItems,
   formatNumberedParagraphs,
+  formatParentheticalAnswerChoices,
+  fixDegreeGlyphs,
   formatSteps,
   isQuizNoiseLine,
+  restoreKnownParagraphBreaks,
   salvageQuizWidgetQuestion,
   stripCaptionInstructions,
   stripImagePlaceholders,
@@ -37,6 +42,7 @@ const ENTITIES: Record<string, string> = {
   lt: '<',
   gt: '>',
   quot: '"',
+  '#34': '"',
   '#39': "'",
   '#160': ' ',
   nbsp: ' ',
@@ -128,6 +134,15 @@ const VIDEO_LINK_RE = /<a href="([^"]+)">\s*<b>\s*Watch video\s*<\/b>/i;
  *  across several grammar lessons. */
 const DROPPED_TOPIC_TITLES = new Set(['Disclaimer']);
 
+/** Video links confirmed on the live course page that never made it into the
+ *  PDF export at all — no "■ Watch video" line for them anywhere, unlike a
+ *  genuinely video-less topic. Named explicitly per topic title, same as
+ *  DROPPED_TOPIC_TITLES, since there's nothing in the PDF to detect this
+ *  from. */
+const KNOWN_VIDEO_URL_OVERRIDES = new Map([
+  ['The Progressives – Video', 'https://www.youtube.com/watch?v=zGhsN9NmJh8'],
+]);
+
 /**
  * Splits a subject's pdftohtml output into one lesson per "Lesson N:"
  * heading, each broken further into one topic per bold+italic heading in
@@ -167,10 +182,22 @@ export function extractLessonTopics(
       ? ''
       : formatFillInTheBlankItems(
           formatAnswerChoices(
-            formatNumberedParagraphs(
-              formatSteps(
-                stripOrphanedSourceCredits(
-                  stripImagePlaceholders(stripCaptionInstructions(stripVideoReferences(toParagraphs(raw)))),
+            formatParentheticalAnswerChoices(
+              formatExamples(
+                formatNumberedParagraphs(
+                  formatSteps(
+                    stripOrphanedSourceCredits(
+                      stripImagePlaceholders(
+                        fixDegreeGlyphs(
+                          restoreKnownParagraphBreaks(
+                            applyKnownTextFixes(
+                              stripCaptionInstructions(stripVideoReferences(toParagraphs(raw))),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -180,7 +207,7 @@ export function extractLessonTopics(
     topics.push({
       title: currentTopic.title,
       content: cleaned.length > 0 ? cleaned : null,
-      videoUrl: currentTopic.videoUrl,
+      videoUrl: currentTopic.videoUrl ?? KNOWN_VIDEO_URL_OVERRIDES.get(currentTopic.title) ?? null,
     });
   };
 

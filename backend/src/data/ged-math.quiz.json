@@ -160,7 +160,7 @@
         },
         {
           "position": 7,
-          "prompt": "The temperature is –6º C (degrees Celsius) in southern Chile. It is 3\nº C\ncolder in Antarctica.\nQUESTION\n:\nWhat is the temperature in\nAntarctica?",
+          "prompt": "The temperature is –6º C (degrees Celsius) in southern Chile. It is 3\nº C\ncolder in Antarctica.\nQUESTION: What is the temperature in\nAntarctica?",
           "moduleTitle": "Final Quiz: Whole Numbers",
           "explanation": "Explanation & Answer:\n3 degrees colder than –6º is –9º.\nUsing the number line you will start at -6º. In this case colder means less than so you need to subtract, so you will count 3 left from -6º to get to -9º.\nIf you were to write this problem out you would do: -6 – 3 = -9",
           "options": [
@@ -188,7 +188,7 @@
         },
         {
           "position": 8,
-          "prompt": "Roland had $150 for the week’s expenses. His expenses are going to be $165.\nQUESTION\n: How much\nmore\nmoney does Roland need to pay for the  week’s expenses?",
+          "prompt": "Roland had $150 for the week’s expenses. His expenses are going to be $165.\nQUESTION: How much\nmore\nmoney does Roland need to pay for the  week’s expenses?",
           "moduleTitle": "Final Quiz: Whole Numbers",
           "explanation": "Answer: a) 15\nExplanation:\nYou need to calculate how much money Roland needs by taking away his expenses from the amount he has.\nRoland has: $150\nHis expenses are: $165\n$150 – $165 = –$15.\nThe answer is “negative 15”, which means Roland needs another $15.",
           "options": [
@@ -216,7 +216,7 @@
         },
         {
           "position": 9,
-          "prompt": "Enzo lives in Buffalo. He hears on the radio that another city is 6ºC warmer than it is in Buffalo. He looks at a chart of temperatures to see which city it is.\nQUESTION\n:\nWhich city is 6ºC warmer than\nBuffalo?\nUse the data in the diagram to determine the answer",
+          "prompt": "Enzo lives in Buffalo. He hears on the radio that another city is 6ºC warmer than it is in Buffalo. He looks at a chart of temperatures to see which city it is.\nQUESTION: Which city is 6ºC warmer than\nBuffalo?\nUse the data in the diagram to determine the answer",
           "moduleTitle": "Final Quiz: Whole Numbers",
           "explanation": "Answer: c)\nExplanation:\nThe temperature in Buffalo is -2ºC. When you see a question that asks you to find the difference between two numbers, you will know that means to subtract.\nIn this question, to find the difference in temperature between Buffalo and the other cities on the number line, you will subtract -2 from each temperature. Remember that when you subtract a negative it is the same as adding a positive.\nSyracuse is 4ºC and Buffalo is -2ºC. The difference between these two temperatures is 4 – (–2) = 6 or you can find it by doing 4 + 2 = 6.\nSyracuse is 6º warmer than Buffalo.\nUsing this same formula you can see:\nRochester at 10ºC is 12ºC warmer:10 – (-2) = 10 + 2 = 12\nNiagara Falls at 7ºC is 9ºC warmer:7 – (-2) = 7 + 2 = 9\nToronto at -8ºC is 6ºC\ncolder\n:-8 – (-2) = -8+2 = -6.\nIn this case Toronto because the answer is negative we know that it means that this city is actually colder.",
           "options": [
@@ -272,7 +272,7 @@
         },
         {
           "position": 11,
-          "prompt": "Below is a chart showing the number of sets of twins born in Smalltown in three different years.\nQUESTION\n: How many\nmore\nsets of twins were born in Smalltown in 2000 than in 1980?",
+          "prompt": "Below is a chart showing the number of sets of twins born in Smalltown in three different years.\nQUESTION: How many\nmore\nsets of twins were born in Smalltown in 2000 than in 1980?",
           "moduleTitle": "Final Quiz: Whole Numbers",
           "explanation": "Answer: b)\nExplanation:\nTo find out how many more sets of twins were born in Smalltown in 2000 compared to 1980, subtract the number of sets of twins born in 1980 from those born in 2000:\n20 (sets of twins in 2000) – 5 (sets of twins in 1980) = 15.\nSo,\n15 more sets of twins\nwere born in Smalltown in 2000 than in 1980.",
           "options": [
@@ -403,7 +403,7 @@
       "questions": [
         {
           "position": 1,
-          "prompt": "In the first example in the video, there is a pizza cut into four pieces. There is cheese on the entire pizza but one of the four pieces also has olives.\nQUESTION\n: What fraction of the pizza has\nonly\ncheese?",
+          "prompt": "In the first example in the video, there is a pizza cut into four pieces. There is cheese on the entire pizza but one of the four pieces also has olives.\nQUESTION: What fraction of the pizza has\nonly\ncheese?",
           "moduleTitle": "Quiz on Video: Introduction to Fractions",
           "explanation": "Answer:\nb) ¾ of the pizza\nExplanation:\nOnly one of the four slices (or ¼) has olives. The other three slices (or ¾ of the pizza) have only cheese.",
           "options": [
@@ -431,7 +431,7 @@
         },
         {
           "position": 2,
-          "prompt": "Let’s say you have eight pieces of fruit. Two apples, three oranges, and three bananas.\nQUESTION\n: What fraction of your fruit are oranges?",
+          "prompt": "Let’s say you have eight pieces of fruit. Two apples, three oranges, and three bananas.\nQUESTION: What fraction of your fruit are oranges?",
           "moduleTitle": "Quiz on Video: Introduction to Fractions",
           "explanation": "Answer:\nd) ⅜ of the fruit\nExplanation:\nFirst we have to count the total number of fruits, which is\n2+3+3 = 8\nThree out of a total of eight total pieces of fruit are oranges. In math, three out of eight is written as {$\\frac{3}{8}$}.\nYou would say this as “three eighths.”",
           "options": [
@@ -655,7 +655,7 @@
         },
         {
           "position": 10,
-          "prompt": "I have\n⅓\nof a pie.\nYou have\n⅓\nof a pie.\nQUESTION\n: How much pie do we have?",
+          "prompt": "I have\n⅓\nof a pie.\nYou have\n⅓\nof a pie.\nQUESTION: How much pie do we have?",
           "moduleTitle": "Final Quiz: Fractions",
           "explanation": "Answer: c)\nExplanation:\nLet’s add together our thirds to find our total.\nTo do this, we add the numerators, but the denominator stays the same.\n{$\\frac{1}{3}+\\frac{1}{3}=\\frac{2}{3}$}\nFinal answer is\nC\n.",
           "options": [
@@ -683,7 +683,7 @@
         },
         {
           "position": 11,
-          "prompt": "Sarah\nneeds a gallon of paint to finish painting her kitchen. She only has 3/10 of a gallon left, but her friend brings her another 3/10 of a gallon. Then her husband finds another 4/10 of a gallon in the basement. Sarah says, “Now I have enough paint to finish.”\nQUESTION\n: Is her statement true or false?",
+          "prompt": "Sarah\nneeds a gallon of paint to finish painting her kitchen. She only has 3/10 of a gallon left, but her friend brings her another 3/10 of a gallon. Then her husband finds another 4/10 of a gallon in the basement. Sarah says, “Now I have enough paint to finish.”\nQUESTION: Is her statement true or false?",
           "moduleTitle": "Final Quiz: Fractions",
           "explanation": "Answer: a)\nExplanation:\nSarah needs to add up all the fractions to determine they add up to one gallon and make the answer True, otherwise if it is not one gallon then the answer is False.\n3/10 + 3/10 + 4/10 = 10/10 of a gallon, which is the same as one whole gallon.\nThe answer is True since the total is one gallon.",
           "options": [
@@ -701,7 +701,7 @@
         },
         {
           "position": 12,
-          "prompt": "Gabriella bought a pile of 85 bricks to build a brick wall. Yesterday, she used 53/85 of the bricks. Today, she plans to use another 20/85 of the original brick pile to finish the wall.\nQUESTION\n:\nWhat fraction of the brick pile will be left\nafter the wall is finished?",
+          "prompt": "Gabriella bought a pile of 85 bricks to build a brick wall. Yesterday, she used 53/85 of the bricks. Today, she plans to use another 20/85 of the original brick pile to finish the wall.\nQUESTION: What fraction of the brick pile will be left\nafter the wall is finished?",
           "moduleTitle": "Final Quiz: Fractions",
           "explanation": "Answer: d)\nExplanation:\nGabriella needs to add up all the fractions to find the number of bricks used.\n53/85 + 20/85 = 73/85\nSo, 73 of the 85 bricks have been used.\nRemember that 85/85 = 1 full set of brick\n85/85 – 73/85 = 12/85\nThere are 12 of the 85 bricks left.",
           "options": [
@@ -729,7 +729,7 @@
         },
         {
           "position": 13,
-          "prompt": "You are walking home from work. Your whole journey from work to home is 1 mile. After 2/7 miles, you stop for a rest.\nQUESTION\n:\nHow much farther will you have to walk after your rest?",
+          "prompt": "You are walking home from work. Your whole journey from work to home is 1 mile. After 2/7 miles, you stop for a rest.\nQUESTION: How much farther will you have to walk after your rest?",
           "moduleTitle": "Final Quiz: Fractions",
           "explanation": "Answer: c)\nExplanation:\nA whole mile is 7/7, which is the same as 1 and you want to find the amount left (subtract). Therefore, 7/7  – 2/7 = 5/7.\nSo you have 5/7 of a mile left to walk after your rest.",
           "options": [
@@ -1107,7 +1107,7 @@
         },
         {
           "position": 10,
-          "prompt": "Us\ne your\ncalculator\nto answer this question.\nWilson’s car holds 15 gallons of gasoline in its tank. Wilson had 8.4 gallons of gasoline in the tank when he began his trip. He used 3.9 gallons on a recent trip to visit his Aunt.\nQUESTION:\nHow much gasoline did he need to buy to fill his tank to the top after his trip?",
+          "prompt": "Us\ne your\ncalculator\nto answer this question.\nWilson’s car holds 15 gallons of gasoline in its tank. Wilson had 8.4 gallons of gasoline in the tank when he began his trip. He used 3.9 gallons on a recent trip to visit his Aunt.\nQUESTION: How much gasoline did he need to buy to fill his tank to the top after his trip?",
           "moduleTitle": "Final Quiz: Decimals",
           "explanation": "Answer: c)\nExplanation:\nFirst, think about how to solve the question. You will have to add and subtract for this question. It’s probably quickest to figure out what he left after his trip and then subtract that from the total the tank holds.\nBefore his trip: 8.4 gallons in the tank. Calculate the amount after his trip:\n8.4 – 3.9 = 4.5 gallons\nAfter his trip he had 4.5 gallons left in the tank.  Calculate the total amount gas needed to fill his tank to 15 gallons by subtracting the 4.5 gallons he already has:\n15 – 4.5 = 10.5 gallons\nWilson will need 10.5 gallons of gas to fill his tank after the trip.",
           "options": [
@@ -1135,7 +1135,7 @@
         },
         {
           "position": 11,
-          "prompt": "Us\ne your\ncalculator\nto answer this\nquestion\n(Courtesy Khan Academy)\n.\nLeo\nhas $4,522.08 in his bank account. He deposits another $875.50 and then withdraws $300 in cash.\nQUESTION:\nHow much is left in his account?",
+          "prompt": "Us\ne your\ncalculator\nto answer this\nquestion\n(Courtesy Khan Academy)\n.\nLeo\nhas $4,522.08 in his bank account. He deposits another $875.50 and then withdraws $300 in cash.\nQUESTION: How much is left in his account?",
           "moduleTitle": "Final Quiz: Decimals",
           "explanation": "Answer: b)\nExplanation:\nHere’s a step-by-step explanation of how to calculate the final amount in Leo’s bank account:\nInitial Amount\n:\nLeo starts with\n$4,522.08\nin his bank account.\nDeposit\n:\nHe deposits an additional\n$875.50\ninto his account. To find the new balance after the deposit, you add the deposit amount to the initial amount:\n4,522.08+875.50=5,397\nSo, after the deposit, his account balance is\n$5,397.58\n.\nWithdrawal\n:\nNext, Leo withdraws\n$300\nin cash. To find the final balance after the withdrawal, subtract the withdrawal amount from the balance after the deposit:\n5,397.58−300=5,097\nThus, after the withdrawal, his final account balance is\n$5,097.58\n.",
           "options": [
@@ -1464,7 +1464,7 @@
         },
         {
           "position": 9,
-          "prompt": "L\nucia ran 4 miles every morning before she went to work. She does not run on Sundays.\nQUESTION\n: How many miles did Lucia run in a week?",
+          "prompt": "L\nucia ran 4 miles every morning before she went to work. She does not run on Sundays.\nQUESTION: How many miles did Lucia run in a week?",
           "moduleTitle": "Final Quiz: Multiplication",
           "explanation": "Answer: 24\nExplanation:\nFirst you must decide how many days Lucia ran every week. There are 7 days in a week, and she only ran on the days she worked, and she did not work on Sundays. Therefore, Lucia ran 6 days a week for 4 miles a day.\n6 x 4 = 24\nSo, Lucia ran 24 miles in a week.",
           "options": [
@@ -1492,7 +1492,7 @@
         },
         {
           "position": 10,
-          "prompt": "Eric\nneeds enough apples to give two each to all the students in his math classes. He has 26 students in basic math class, 43 students in his intermediate class, and 37 students in his advanced math class.\nQUESTION:\nHow many apples should Eric buy?",
+          "prompt": "Eric\nneeds enough apples to give two each to all the students in his math classes. He has 26 students in basic math class, 43 students in his intermediate class, and 37 students in his advanced math class.\nQUESTION: How many apples should Eric buy?",
           "moduleTitle": "Final Quiz: Multiplication",
           "explanation": "Answer: d)\nExplanation:\nYou may want to use a calculator to answer this question.\nFirst add up all the students, and then multiply the total by 2 to get the number of apples:\n26 + 43 + 37 = 106\n106 x 2 = 212\nEric should buy 212 Apples.",
           "options": [
@@ -1775,7 +1775,7 @@
         },
         {
           "position": 7,
-          "prompt": "Mrs. Thibodeaux runs a small grocery store. She has 12 cans of beans. She only has room for 4 cans across on the shelf, so she stacks the cans on top of each other to make 4 equal stacks.\nQUESTION\n:\nHow many cans will be in each stack?",
+          "prompt": "Mrs. Thibodeaux runs a small grocery store. She has 12 cans of beans. She only has room for 4 cans across on the shelf, so she stacks the cans on top of each other to make 4 equal stacks.\nQUESTION: How many cans will be in each stack?",
           "moduleTitle": "Final Quiz: Division",
           "explanation": "Answer: a)\nExplanation:\nThere are 12 cans in 4 stacks. 12 cans divided into 4 equal groups is 3.\nSo 3 is the number of cans in each stack.\nCreating a diagram or picture helps to see a solution.",
           "options": [
@@ -3088,7 +3088,7 @@
         },
         {
           "position": 11,
-          "prompt": "A triangle has 3 sides (s) of\n8x + 6, 5x – 5, and –6x + 12.\nQUESTION\n:\nWhat is the perimeter (P) of the triangle?\nParameter = Side\n1\n+ Side\n2\n+ Side\n3",
+          "prompt": "A triangle has 3 sides (s) of\n8x + 6, 5x – 5, and –6x + 12.\nQUESTION: What is the perimeter (P) of the triangle?\nParameter = Side\n1\n+ Side\n2\n+ Side\n3",
           "moduleTitle": "Final Quiz: Like and Unlike Terms",
           "explanation": "Answer: a)\nExplanation:\nFollow the formula and add the length of all the sides by combining the like variables in the polynomials for each side.\nP = (8x + 6) + (5x – 5) + (–6x + 12)\n8x + 5x – 6x = 7x\n6 – 5 + 12 = 13\nSo the perimeter is P = 7x + 13.",
           "options": [
@@ -3444,7 +3444,7 @@
         },
         {
           "position": 8,
-          "prompt": "Jose and Marc simplified the following expression:\n5 + 8 – 2 x 10\nJose thinks the answer is\n-7\n.\nMarc thinks the answer is\n110\n.\nQUESTION:\nWhich person followed the order",
+          "prompt": "Jose and Marc simplified the following expression:\n5 + 8 – 2 x 10\nJose thinks the answer is\n-7\n.\nMarc thinks the answer is\n110\n.\nQUESTION: Which person followed the order",
           "moduleTitle": "Final Quiz: Order of Operations",
           "explanation": "Answer: a)\nExplanation:\nUsing the PE\nM\nDAS rule, first, we perform the\nm\nultiplication: 2×10=20\nThen, the expression becomes like this:\n5 + 8 –\n20\nNow, we use the\nA\nddition operation: 5+8=13\nAnd the expression become\n13\n-20\nFinally, we use the\nS\nubtraction:\n13-20 =\n-7\nSo, Jose used\nPEMDAS\nto arrive at the correct answer.",
           "options": [

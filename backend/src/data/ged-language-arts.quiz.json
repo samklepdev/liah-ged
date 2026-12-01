@@ -3233,7 +3233,7 @@
         },
         {
           "position": 5,
-          "prompt": "From the GED study guide\nDIRECTIONS: Choose the phrase that will correctly complete the sentence below.\nQUESTION\n:\nJust in front of the __________________________________ will lead the parade downtown.",
+          "prompt": "From the GED study guide\nDIRECTIONS: Choose the phrase that will correctly complete the sentence below.\nQUESTION: Just in front of the __________________________________ will lead the parade downtown.",
           "moduleTitle": "Final Quiz: Punctuation",
           "explanation": "Answer:\nc)\nExplanation:\nThe correct version is:\n“Ruiz family’s float, the Grand Marshal’s car.”\nHere’s why:\n1. “Ruiz family’s” – “Ruiz” is a singular family name, and we are referring to something that belongs to this family. The correct possessive form is “Ruiz family’s,” with the apostrophe before the “s.”\n2. “the Grand Marshal’s” – “Grand Marshal” is a singular person, and we are referring to their car. The possessive form is “Marshal’s,” with the apostrophe before the “s.”\nIncorrect options:\n– “familys'”: The word “familys'” incorrectly implies the plural possessive of “family.” If there were multiple families, it would be “families’.” However, since it’s one family, “family’s” is correct.\n– “Grand Marshals'”: This implies there are multiple Grand Marshals. Since we’re talking about one Grand Marshal, it should be “Marshal’s.”",
           "options": [
@@ -4797,7 +4797,7 @@
         },
         {
           "position": 17,
-          "prompt": "From the GED study guide\nQUESTION:\nChoose the phrase that correctly completes the sentence below.\nNot having to budget for tuition will allow me to reduce my hours at work ________________ I can take.",
+          "prompt": "From the GED study guide\nQUESTION: Choose the phrase that correctly completes the sentence below.\nNot having to budget for tuition will allow me to reduce my hours at work ________________ I can take.",
           "moduleTitle": "Final Quiz: Language Arts",
           "explanation": "Answer:\nb) while increasing the number of classes.\nExplanation:\nThe completed sentence would read: “Not having to budget for tuition will allow me to reduce my hours at work while increasing the number of classes I can take.” This maintains parallel structure and clarity.",
           "options": [
@@ -4825,7 +4825,7 @@
         },
         {
           "position": 18,
-          "prompt": "From the GED study guide\nQUESTION:\nChoose the phrase that correctly completes the sentence below.\nIt’s been many years since she has been back  _______________  she would not want to miss this special occasion.",
+          "prompt": "From the GED study guide\nQUESTION: Choose the phrase that correctly completes the sentence below.\nIt’s been many years since she has been back  _______________  she would not want to miss this special occasion.",
           "moduleTitle": "Final Quiz: Language Arts",
           "explanation": "Answer:\nc) to her hometown, but we knew.\nExplanation:\nThe completed sentence would read: “It’s been many years since she has been back to her hometown, but we knew she would not want to miss this special occasion.”",
           "options": [
