@@ -40,7 +40,7 @@ async function makeSubjectWithCourse(passScore = 8) {
   return course!;
 }
 
-test('GET /certificates/me reports locked status before completion', async () => {
+test('GET /certificates/me reports locked status with per-subject detail, and does not issue', async () => {
   const { cookie } = await registerTestUser(server.baseUrl, 'CertLocked');
   await makeSubjectWithCourse(8);
 
@@ -48,12 +48,20 @@ test('GET /certificates/me reports locked status before completion', async () =>
     headers: { Cookie: cookie },
   });
   assert.equal(res.status, 200);
-  const body = (await res.json()) as { status: string; remainingCourses: number };
+  const body = (await res.json()) as {
+    status: string;
+    remainingCourses: number;
+    eligible: boolean;
+    subjects: { slug: string; title: string; passed: boolean }[];
+  };
   assert.equal(body.status, 'locked');
   assert.equal(body.remainingCourses, 1);
+  assert.equal(body.eligible, false);
+  assert.equal(body.subjects.length, 1);
+  assert.equal(body.subjects[0]!.passed, false);
 });
 
-test('GET /certificates/me issues and GET /certificates/:id/download streams a PDF once eligible', async () => {
+test('GET /certificates/me reports eligible but does not issue, POST /certificates/claim issues and GET /certificates/:id/download streams a PDF', async () => {
   const { cookie, userId } = await registerTestUser(server.baseUrl, 'CertEligible');
   const course = await makeSubjectWithCourse(8);
   await db.insert(attempts).values({ userId, courseId: course.id, score: 9, submittedAt: new Date() });
@@ -62,14 +70,23 @@ test('GET /certificates/me issues and GET /certificates/:id/download streams a P
     headers: { Cookie: cookie },
   });
   assert.equal(meRes.status, 200);
-  const meBody = (await meRes.json()) as {
+  const meBody = (await meRes.json()) as { status: string; eligible: boolean };
+  assert.equal(meBody.status, 'locked');
+  assert.equal(meBody.eligible, true);
+
+  const claimRes = await fetch(`${server.baseUrl}/api/v1/certificates/claim`, {
+    method: 'POST',
+    headers: { Cookie: cookie },
+  });
+  assert.equal(claimRes.status, 200);
+  const claimBody = (await claimRes.json()) as {
     status: string;
     certificate: { id: string; verificationId: string };
   };
-  assert.equal(meBody.status, 'issued');
+  assert.equal(claimBody.status, 'issued');
 
   const downloadRes = await fetch(
-    `${server.baseUrl}/api/v1/certificates/${meBody.certificate.id}/download`,
+    `${server.baseUrl}/api/v1/certificates/${claimBody.certificate.id}/download`,
     { headers: { Cookie: cookie } },
   );
   assert.equal(downloadRes.status, 200);
@@ -78,13 +95,45 @@ test('GET /certificates/me issues and GET /certificates/:id/download streams a P
   assert.ok(bytes.byteLength > 0);
 });
 
+test('POST /certificates/claim rejects when not yet eligible', async () => {
+  const { cookie } = await registerTestUser(server.baseUrl, 'CertNotYet');
+  await makeSubjectWithCourse(8);
+
+  const res = await fetch(`${server.baseUrl}/api/v1/certificates/claim`, {
+    method: 'POST',
+    headers: { Cookie: cookie },
+  });
+  assert.equal(res.status, 403);
+});
+
+test('POST /certificates/claim is idempotent once issued', async () => {
+  const { cookie, userId } = await registerTestUser(server.baseUrl, 'CertIdempotent');
+  const course = await makeSubjectWithCourse(8);
+  await db.insert(attempts).values({ userId, courseId: course.id, score: 9, submittedAt: new Date() });
+
+  const first = await fetch(`${server.baseUrl}/api/v1/certificates/claim`, {
+    method: 'POST',
+    headers: { Cookie: cookie },
+  });
+  const firstBody = (await first.json()) as { certificate: { id: string } };
+
+  const second = await fetch(`${server.baseUrl}/api/v1/certificates/claim`, {
+    method: 'POST',
+    headers: { Cookie: cookie },
+  });
+  assert.equal(second.status, 200);
+  const secondBody = (await second.json()) as { certificate: { id: string } };
+  assert.equal(secondBody.certificate.id, firstBody.certificate.id);
+});
+
 test('GET /certificates/:id/download rejects someone else’s certificate', async () => {
   const owner = await registerTestUser(server.baseUrl, 'CertOwner');
   const course = await makeSubjectWithCourse(8);
   await db
     .insert(attempts)
     .values({ userId: owner.userId, courseId: course.id, score: 9, submittedAt: new Date() });
-  const meRes = await fetch(`${server.baseUrl}/api/v1/certificates/me`, {
+  const meRes = await fetch(`${server.baseUrl}/api/v1/certificates/claim`, {
+    method: 'POST',
     headers: { Cookie: owner.cookie },
   });
   const meBody = (await meRes.json()) as { certificate: { id: string } };
@@ -105,7 +154,8 @@ test('GET /certificates/verify/:verificationId confirms a real certificate witho
   const { cookie, userId } = await registerTestUser(server.baseUrl, 'CertVerify');
   const course = await makeSubjectWithCourse(8);
   await db.insert(attempts).values({ userId, courseId: course.id, score: 9, submittedAt: new Date() });
-  const meRes = await fetch(`${server.baseUrl}/api/v1/certificates/me`, {
+  const meRes = await fetch(`${server.baseUrl}/api/v1/certificates/claim`, {
+    method: 'POST',
     headers: { Cookie: cookie },
   });
   const meBody = (await meRes.json()) as { certificate: { verificationId: string } };
