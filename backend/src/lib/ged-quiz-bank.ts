@@ -22,6 +22,17 @@ export type GedBankEntry = {
 const OPTION_LABELS = ['A', 'B', 'C', 'D', 'E', 'F'] as const;
 const LESSON_NUMBER_RE = /^Lesson (\d+):\s*(.+)$/;
 
+/** Many entries' "QUESTION" label got split from its own colon, and the
+ *  colon split from the question text that follows it, by line wraps the
+ *  original PDF-to-text extraction didn't flatten back down — e.g. "…map.\n
+ *  QUESTION\n: Which of the following…" or "…question.\nQUESTION:\nThese
+ *  pie charts…". Either side of the colon can carry the stray newline, so
+ *  both orderings are matched; already-correct entries with no newline
+ *  anywhere near "QUESTION" are left untouched. */
+function fixQuestionLabelSplit(question: string): string {
+  return question.replace(/QUESTION(?:\s*\n\s*:|:\s*\n)\s*/g, 'QUESTION: ');
+}
+
 /** A module named "Practice Question N" is an ungraded inline practice
  *  stop, not a real assessed quiz — matches the PDF's own naming for these
  *  (never "Practice Question" bare, which is a distinct, already-graded
@@ -103,7 +114,7 @@ export function buildGedSubject(
 
       return {
         position: index + 1,
-        prompt: entry.question,
+        prompt: fixQuestionLabelSplit(entry.question),
         moduleTitle: entry.quizTitle,
         explanation: entry.explanation,
         options,
@@ -166,7 +177,7 @@ export function questionsByLesson(
   for (const entry of entries) {
     if (!isUsable(entry, subjectSlug)) continue;
     const list = out.get(entry.lesson) ?? [];
-    list.push({ prompt: entry.question, options: entry.options });
+    list.push({ prompt: fixQuestionLabelSplit(entry.question), options: entry.options });
     out.set(entry.lesson, list);
   }
   return out;

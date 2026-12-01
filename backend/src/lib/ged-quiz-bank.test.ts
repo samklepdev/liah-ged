@@ -45,6 +45,36 @@ test('buildGedSubject maps lesson/quizTitle/question onto course/module/question
   assert.equal(course.questions[1]!.options[2]!.isCorrect, true);
 });
 
+test('buildGedSubject rejoins a "QUESTION" label split from its colon and text by stray newlines', () => {
+  const entries: GedBankEntry[] = [
+    entry({
+      question:
+        'The map above shows the areas where different languages are spoken.\nQUESTION\n: Which of the ' +
+        'following conclusions can we draw?',
+    }),
+    entry({
+      questionNumber: 2,
+      question: 'Take another look at the chart.\nQUESTION:\nThese pie charts show the regions.',
+    }),
+  ];
+
+  const subject = buildGedSubject(entries, 'ged-demo');
+  const prompts = subject.courses[0]!.questions.map((q) => q.prompt);
+
+  assert.equal(
+    prompts[0],
+    'The map above shows the areas where different languages are spoken.\nQUESTION: Which of the ' +
+      'following conclusions can we draw?',
+  );
+  assert.equal(prompts[1], 'Take another look at the chart.\nQUESTION: These pie charts show the regions.');
+});
+
+test('buildGedSubject leaves an already-correct "QUESTION:" label untouched', () => {
+  const entries: GedBankEntry[] = [entry({ question: 'What does the word revenues mean in the text?' })];
+  const subject = buildGedSubject(entries, 'ged-demo');
+  assert.equal(subject.courses[0]!.questions[0]!.prompt, 'What does the word revenues mean in the text?');
+});
+
 test('buildGedSubject excludes fill-in-the-blank and check-all-that-apply entries', () => {
   const entries: GedBankEntry[] = [
     entry({ questionNumber: 1, correctIndex: 1 }),
