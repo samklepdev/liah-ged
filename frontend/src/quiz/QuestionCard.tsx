@@ -16,6 +16,9 @@ export function QuestionCard({
   return (
     <div className="question-card">
       <p className="question-module">{question.moduleTitle}</p>
+      {question.imageUrl && (
+        <img className="question-image" src={question.imageUrl} alt={question.imageAlt ?? ''} />
+      )}
       {passageParagraphs.length > 0 && (
         <div className="question-passage">
           {passageParagraphs.map((paragraph, i) => (

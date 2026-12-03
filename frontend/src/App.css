@@ -267,7 +267,9 @@
 
 .course-content-body img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 24rem;
   margin: 1rem auto;
   border-radius: 0.5rem;
 }
@@ -383,6 +385,14 @@
 }
 .question-passage p { margin: 0 0 0.75rem; }
 .question-passage p:last-child { margin-bottom: 0; }
+
+.question-image {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin: 0 auto 1rem;
+  border-radius: 0.5rem;
+}
 
 .option-list {
   list-style: none; padding: 0; margin: 0;

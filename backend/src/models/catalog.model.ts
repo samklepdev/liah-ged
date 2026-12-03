@@ -199,6 +199,8 @@ export type PracticeQuestion = {
   position: number;
   prompt: string;
   explanation: string;
+  imageUrl: string | null;
+  imageAlt: string | null;
   options: PracticeOption[];
 };
 
@@ -207,6 +209,7 @@ export type TopicDetail = {
   title: string;
   content: string | null;
   videoUrl: string | null;
+  videoPosition: 'top' | 'bottom';
   courseSlug: string;
   courseTitle: string;
   subjectSlug: string;
@@ -227,6 +230,7 @@ export async function findTopic(courseSlug: string, position: number): Promise<T
       title: topics.title,
       content: topics.content,
       videoUrl: topics.videoUrl,
+      videoPosition: topics.videoPosition,
       moduleId: topics.moduleId,
       courseId: courses.id,
       courseSlug: courses.slug,
@@ -269,6 +273,8 @@ async function findPracticeQuestions(courseId: string, moduleId: string): Promis
       position: questions.position,
       prompt: questions.prompt,
       explanation: questions.explanation,
+      imageUrl: questions.imageUrl,
+      imageAlt: questions.imageAlt,
       optionId: questionOptions.id,
       label: questionOptions.label,
       body: questionOptions.body,
@@ -283,7 +289,15 @@ async function findPracticeQuestions(courseId: string, moduleId: string): Promis
   for (const r of rows) {
     let q = byQuestion.get(r.questionId);
     if (!q) {
-      q = { id: r.questionId, position: r.position, prompt: r.prompt, explanation: r.explanation, options: [] };
+      q = {
+        id: r.questionId,
+        position: r.position,
+        prompt: r.prompt,
+        explanation: r.explanation,
+        imageUrl: r.imageUrl,
+        imageAlt: r.imageAlt,
+        options: [],
+      };
       byQuestion.set(r.questionId, q);
     }
     q.options.push({ id: r.optionId, label: r.label, body: r.body, isCorrect: r.isCorrect });

@@ -15,6 +15,8 @@ export function makeQuiz(overrides: Partial<Quiz> = {}): Quiz {
     position: n,
     prompt: `Question ${n} prompt?`,
     moduleTitle: `Module ${n}`,
+    imageUrl: null,
+    imageAlt: null,
     options: (['A', 'B', 'C', 'D'] as const).map((label) => ({
       id: `q${n}-${label}`,
       label,

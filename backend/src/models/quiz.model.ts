@@ -10,6 +10,8 @@ export type QuizQuestion = {
   position: number;
   prompt: string;
   moduleTitle: string;
+  imageUrl: string | null;
+  imageAlt: string | null;
   options: QuizOption[];
 };
 
@@ -36,6 +38,8 @@ export async function findQuizByCourseSlug(slug: string): Promise<Quiz | null> {
       position: questions.position,
       prompt: questions.prompt,
       moduleTitle: modules.title,
+      imageUrl: questions.imageUrl,
+      imageAlt: questions.imageAlt,
       optionId: questionOptions.id,
       label: questionOptions.label,
       body: questionOptions.body,
@@ -55,6 +59,8 @@ export async function findQuizByCourseSlug(slug: string): Promise<Quiz | null> {
         position: r.position,
         prompt: r.prompt,
         moduleTitle: r.moduleTitle,
+        imageUrl: r.imageUrl,
+        imageAlt: r.imageAlt,
         options: [],
       };
       byQuestion.set(r.questionId, q);

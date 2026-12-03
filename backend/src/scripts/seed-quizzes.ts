@@ -112,6 +112,7 @@ export async function seedSubject(
             title: topic.title,
             content: topic.content,
             videoUrl: topic.videoUrl ?? null,
+            videoPosition: topic.videoPosition ?? 'top',
             moduleId: moduleIdByTitle.get(topic.title) ?? null,
           })),
         );

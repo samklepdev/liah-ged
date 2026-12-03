@@ -10,6 +10,9 @@ function PracticeQuestionCard({ question }: { question: PracticeQuestion }) {
 
   return (
     <div className="question-card practice-question">
+      {question.imageUrl && (
+        <img className="question-image" src={question.imageUrl} alt={question.imageAlt ?? ''} />
+      )}
       {passage.length > 0 && (
         <div className="question-passage">
           {passage.map((paragraph, i) => (
