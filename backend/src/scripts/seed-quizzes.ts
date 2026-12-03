@@ -85,6 +85,8 @@ export async function seedSubject(
             position: q.position,
             prompt: q.prompt,
             explanation: q.explanation,
+            imageUrl: q.imageUrl ?? null,
+            imageAlt: q.imageAlt ?? null,
           })
           .returning({ id: questions.id });
 

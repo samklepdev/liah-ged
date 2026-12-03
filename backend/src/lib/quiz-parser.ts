@@ -602,6 +602,8 @@ export type ParsedQuestion = {
   moduleTitle: string;
   explanation: string;
   options: ParsedOption[];
+  imageUrl?: string | null;
+  imageAlt?: string | null;
 };
 
 export type ParsedCourse = {
