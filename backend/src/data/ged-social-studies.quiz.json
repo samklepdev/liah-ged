@@ -2475,6 +2475,8 @@
           "prompt": "QUESTION: This timeline shows when several great civilizations began. Approximately how many years ago did the civilization of Ancient India begin?",
           "moduleTitle": "Final Quiz",
           "explanation": "Answer: d)\nExplanation:\nThe correct answer is\napproximately 4,800 years ago.\nAccording to the timeline, Ancient India began at about 2,800 BC. When you add 2,800 to the current year (2020), you get about 4,820. Of all the answer options, this is closest to 4800.",
+          "imageUrl": "/images/ancient-civilization-timeline.png",
+          "imageAlt": "Timeline titled \"Ancient Civilization Timeline\" spanning from 3600 BC to 400 AD, marking the start of Ancient Mesopotamia, Ancient Egypt, Ancient India, Ancient China, Ancient Israel, Ancient Greece, Ancient Rome, Imperial China, Japanese Civilization, Mayan Civilization, and Medieval Europe, with illustrations of Egyptian hieroglyphics, a map of China, and a map of Europe below the timeline.",
           "options": [
             {
               "label": "A",
@@ -2550,42 +2552,42 @@
         },
         {
           "title": "World Civilizations",
-          "content": "On the next few pages, we will discuss some other civilizations that developed across the world in ancient times.",
+          "content": "On the next few pages, we will discuss some other civilizations that developed across the world in ancient times.\n\n![Stone relief illustration of ancient Mesopotamian figures, including a bearded king raising his hand, a chariot pulled by two horses, and a winged, bearded figure wearing a tall crown](/images/ancient-civilizations-relief-banner.png)",
           "videoUrl": null
         },
         {
           "title": "Ancient Egypt",
-          "content": "The Egyptian Empire lasted for 3,000 years. Egypt was ruled by powerful leaders called Pharaohs. Ancient Egyptians created systems of mathematics, medicine, farming, and irrigation. They made new forms of literature. Egypt’s many slaves built huge tombs in the shape of pyramids.",
+          "content": "The Egyptian Empire lasted for 3,000 years. Egypt was ruled by powerful leaders called Pharaohs. Ancient Egyptians created systems of mathematics, medicine, farming, and irrigation. They made new forms of literature. Egypt’s many slaves built huge tombs in the shape of pyramids.\n\n![The Great Sphinx of Giza in the foreground with the Pyramids of Giza rising behind it under a blue sky](/images/great-sphinx-and-pyramids-of-giza.png)",
           "videoUrl": null
         },
         {
           "title": "Ancient China",
-          "content": "The Great Wall of China is considered to be one of the wonders of the world. Courtesy: National Geographic\n\nPowerful families called dynasties ruled China. They passed leadership on to their children, like a king or queen. Ancient China created beautiful paintings, poetry, and calligraphy. The ancient Chinese invented silk, fireworks, medicines, musical instruments, and weapons. China traded with Europe.\n\nMany ideas as well as goods were spread across the world through a trade route called the Silk Road.",
+          "content": "The Great Wall of China is considered to be one of the wonders of the world.\n\n![The Great Wall of China winding along a forested mountain ridge, with several stone watchtowers along its length](/images/great-wall-of-china.png)\n\nPowerful families called dynasties ruled China. They passed leadership on to their children, like a king or queen. Ancient China created beautiful paintings, poetry, and calligraphy. The ancient Chinese invented silk, fireworks, medicines, musical instruments, and weapons. China traded with Europe.\n\nMany ideas as well as goods were spread across the world through a trade route called the Silk Road.",
           "videoUrl": null
         },
         {
           "title": "Harappan (Indus Valley) Civilization",
-          "content": "A portion of the Mohejo Daro city, which was part of the Harappan Civilization, has been evacuated in Pakistan. Courtesy: IBA Sukkur\n\nThe Harappan civilization grew up about 5,000 years ago in the Indus Valley of Pakistan and western India. The people of the Harappan civilization used engineering to build cities with large, peaceful communities and good systems. They had streets, sewers, and wells that supplied water. The Harappan Civilization is also known as the Indus Valley Civilization because it thrived on the banks of the Indus River.",
+          "content": "A portion of the Mohejo Daro city, which was part of the Harappan Civilization, has been evacuated in Pakistan.\n\n![Ruins of the ancient city of Mohenjo-daro in Pakistan at sunset, showing excavated brick structures and a raised mound](/images/mohenjo-daro-ruins.png)\n\nThe Harappan civilization grew up about 5,000 years ago in the Indus Valley of Pakistan and western India. The people of the Harappan civilization used engineering to build cities with large, peaceful communities and good systems. They had streets, sewers, and wells that supplied water. The Harappan Civilization is also known as the Indus Valley Civilization because it thrived on the banks of the Indus River.",
           "videoUrl": null
         },
         {
           "title": "Ancient Greece",
-          "content": "Ancient Greece. Courtesy: History.Com\n\nThe Greeks were a mix of two Mediterranean cultures: Minoan and Mycenaean. Starting about 3,000 years ago, Greek city-states sprang up. The Greeks built beautiful temples, sports arenas, and theaters.\n\nThey also built systems of knowledge, politics, and philosophy. Much of Western society and government today, including the US government, is based on their ideas.",
+          "content": "![The Parthenon temple on the Acropolis of Athens, Greece, seen from the stone pathway leading up to it, with the modern city visible in the valley below](/images/parthenon-acropolis-athens.png)\n\nThe Greeks were a mix of two Mediterranean cultures: Minoan and Mycenaean. Starting about 3,000 years ago, Greek city-states sprang up. The Greeks built beautiful temples, sports arenas, and theaters.\n\nThey also built systems of knowledge, politics, and philosophy. Much of Western society and government today, including the US government, is based on their ideas.",
           "videoUrl": null
         },
         {
           "title": "African Civilizations",
-          "content": "A map of African civilizations, courtesy of Jeff Israel (ZyMOS).\n\nWe learned that the earliest humans came from Africa and spread across the world. But people stayed in Africa, too. Beginning more than 3,000 years ago, they formed great civilizations. This map shows where many civilizations emerged in the African continent.",
+          "content": "We learned that the earliest humans came from Africa and spread across the world. But people stayed in Africa, too. Beginning more than 3,000 years ago, they formed great civilizations. This map shows where many civilizations emerged in the African continent.\n\n![Map of Africa showing the territories of major African, Middle Eastern, and Mediterranean civilizations and empires, including the Mali Empire, Songhai Empire, Kingdom of Aksum, Great Zimbabwe Empire, Ptolemaic Egypt, and others, with a color-coded legend](/images/african-civilizations-map.png)",
           "videoUrl": null
         },
         {
           "title": "The Roman Empire",
-          "content": "The Roman Colosseum . Courtesy: Gettyimages/tamu.edu/\n\nThe Romans conquered the Greeks and built a large empire around the Mediterranean Sea and other rivers and seas. The water gave access to ships and helped the Roman Empire expand. As the Roman Empire grew, it spread Greek ideas across Europe and into Africa and the Middle East. Many aspects of Ancient Rome exist in the modern world, including government and law, religion, and arts.",
+          "content": "![The Roman Colosseum at sunrise, with sunlight streaming through its central archway and clouds glowing orange and pink in the sky above](/images/roman-colosseum-sunrise.png)\n\nThe Romans conquered the Greeks and built a large empire around the Mediterranean Sea and other rivers and seas. The water gave access to ships and helped the Roman Empire expand. As the Roman Empire grew, it spread Greek ideas across Europe and into Africa and the Middle East. Many aspects of Ancient Rome exist in the modern world, including government and law, religion, and arts.",
           "videoUrl": null
         },
         {
           "title": "The Aztec Empire",
-          "content": "Courtesy: TheBrainChamber.Com\n\nThousands of years before Christopher Columbus and other Europeans arrived, the Maya and Aztec people lived in Central America, and the Inca lived in South America. The Aztecs controlled the societies around\n\nthem by fear. But they also had education for all and made great advances in medicine,  astronomy, agriculture, and engineering.",
+          "content": "![The Pyramid of the Sun at Teotihuacan, Mexico, viewed from an adjacent smaller pyramid, with mountains in the background](/images/teotihuacan-pyramid-of-the-sun.png)\n\nThousands of years before Christopher Columbus and other Europeans arrived, the Maya and Aztec people lived in Central America, and the Inca lived in South America. The Aztecs controlled the societies around\n\nthem by fear. But they also had education for all and made great advances in medicine,  astronomy, agriculture, and engineering.",
           "videoUrl": null
         },
         {
