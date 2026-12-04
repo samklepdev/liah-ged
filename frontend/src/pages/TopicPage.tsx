@@ -89,15 +89,17 @@ export function TopicPage() {
 
       {topic.videoPosition === 'bottom' && videoEmbed}
 
-      {topic.next ? (
-        <Link to={`/courses/${topic.courseSlug}/topics/${topic.next.position}`} className="primary">
-          Next: {topic.next.title}
-        </Link>
-      ) : (
-        <Link to={`/courses/${topic.courseSlug}/quiz`} className="primary">
-          Take the quiz
-        </Link>
-      )}
+      <div className="page-footer-nav">
+        {topic.next ? (
+          <Link to={`/courses/${topic.courseSlug}/topics/${topic.next.position}`} className="primary">
+            Next: {topic.next.title}
+          </Link>
+        ) : (
+          <Link to={`/courses/${topic.courseSlug}/quiz`} className="primary">
+            Take the quiz
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
