@@ -43,6 +43,8 @@ export type PracticeQuestion = {
   position: number;
   prompt: string;
   explanation: string;
+  imageUrl: string | null;
+  imageAlt: string | null;
   options: PracticeOption[];
 };
 
@@ -51,6 +53,7 @@ export type TopicDetail = {
   title: string;
   content: string | null;
   videoUrl: string | null;
+  videoPosition: 'top' | 'bottom';
   courseSlug: string;
   courseTitle: string;
   subjectSlug: string;
@@ -65,6 +68,8 @@ export type QuizQuestion = {
   position: number;
   prompt: string;
   moduleTitle: string;
+  imageUrl: string | null;
+  imageAlt: string | null;
   options: QuizOption[];
 };
 

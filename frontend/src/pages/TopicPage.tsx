@@ -59,6 +59,16 @@ export function TopicPage() {
 
   const { topic } = current;
   const videoId = topic.videoUrl ? youTubeEmbedId(topic.videoUrl) : null;
+  const videoEmbed = videoId && (
+    <div className="course-video-embed">
+      <iframe
+        src={`https://www.youtube.com/embed/${videoId}`}
+        title={topic.title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+      />
+    </div>
+  );
 
   return (
     <div className="course-content">
@@ -67,16 +77,7 @@ export function TopicPage() {
       </Link>
       <h1>{topic.title}</h1>
 
-      {videoId && (
-        <div className="course-video-embed">
-          <iframe
-            src={`https://www.youtube.com/embed/${videoId}`}
-            title={topic.title}
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-      )}
+      {topic.videoPosition === 'top' && videoEmbed}
 
       {topic.content && (
         <div className="course-content-body">
@@ -86,15 +87,23 @@ export function TopicPage() {
 
       {topic.practiceQuestions && <PracticeQuiz questions={topic.practiceQuestions} />}
 
-      {topic.next ? (
-        <Link to={`/courses/${topic.courseSlug}/topics/${topic.next.position}`} className="primary">
-          Next: {topic.next.title}
-        </Link>
-      ) : (
-        <Link to={`/courses/${topic.courseSlug}/quiz`} className="primary">
-          Take the quiz
-        </Link>
-      )}
+      {topic.videoPosition === 'bottom' && videoEmbed}
+
+      <div className="page-footer-nav">
+        {topic.next ? (
+          <Link
+            to={`/courses/${topic.courseSlug}/topics/${topic.next.position}`}
+            className="primary"
+            title={`Next: ${topic.next.title}`}
+          >
+            Next: {topic.next.title}
+          </Link>
+        ) : (
+          <Link to={`/courses/${topic.courseSlug}/quiz`} className="primary">
+            Take the quiz
+          </Link>
+        )}
+      </div>
     </div>
   );
 }

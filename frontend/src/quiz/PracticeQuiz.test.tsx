@@ -10,6 +10,8 @@ const questions: PracticeQuestion[] = [
     position: 1,
     prompt: 'What is 1 + 1?',
     explanation: 'Basic addition.',
+    imageUrl: null,
+    imageAlt: null,
     options: [
       { id: 'q1-a', label: 'A', body: '1', isCorrect: false },
       { id: 'q1-b', label: 'B', body: '2', isCorrect: true },
@@ -20,6 +22,8 @@ const questions: PracticeQuestion[] = [
     position: 2,
     prompt: 'What is 2 + 2?',
     explanation: 'Also basic addition.',
+    imageUrl: null,
+    imageAlt: null,
     options: [
       { id: 'q2-a', label: 'A', body: '4', isCorrect: true },
       { id: 'q2-b', label: 'B', body: '5', isCorrect: false },

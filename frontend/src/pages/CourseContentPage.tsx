@@ -69,9 +69,11 @@ export function CourseContentPage() {
         </ul>
       )}
 
-      <Link to={`/courses/${course.slug}/quiz`} className="primary">
-        Take the quiz
-      </Link>
+      <div className="page-footer-nav">
+        <Link to={`/courses/${course.slug}/quiz`} className="primary">
+          Take the quiz
+        </Link>
+      </div>
     </div>
   );
 }

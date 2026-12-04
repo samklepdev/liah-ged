@@ -248,8 +248,12 @@
 .course-content {
   max-width: 44rem;
   margin: 2.5rem auto;
-  padding: 0 1.25rem;
+  padding: 0 1.25rem 5rem;
   text-align: left;
+}
+
+.mastering-ged-page {
+  padding-bottom: 1.25rem;
 }
 
 .course-content-body {
@@ -267,7 +271,9 @@
 
 .course-content-body img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  max-height: 24rem;
   margin: 1rem auto;
   border-radius: 0.5rem;
 }
@@ -320,6 +326,56 @@
   color: inherit;
 }
 
+.page-footer-nav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  padding: 0.85rem 1.5rem calc(0.85rem + env(safe-area-inset-bottom));
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Must stay declared after .course-content .primary (same specificity) so this solid-pill style wins. */
+.page-footer-nav .primary {
+  display: inline-block;
+  padding: 0.55rem 1rem;
+  border-radius: 0.5rem;
+  background: var(--bg);
+  color: var(--text-h);
+  border: none;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 70%;
+}
+
+.page-footer-nav .footer-back {
+  padding: 0.55rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--on-accent);
+  background: none;
+  color: var(--on-accent);
+  cursor: pointer;
+}
+
+.page-footer-nav .footer-back:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.page-footer-nav .footer-back:focus-visible {
+  outline: 2px solid var(--on-accent);
+  outline-offset: 2px;
+}
+
 .mastering-ged-body h2 { margin: 1.75rem 0 0.5rem; }
 .mastering-ged-body h2:first-child { margin-top: 0; }
 .mastering-ged-body h3 { margin: 1.25rem 0 0.5rem; font-size: 1rem; }
@@ -344,7 +400,7 @@
   background: color-mix(in srgb, var(--success) 14%, transparent);
 }
 
-.quiz-page { max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem; text-align: left; }
+.quiz-page { max-width: 42rem; margin: 2rem auto; padding: 0 1.25rem 5rem; text-align: left; }
 
 .quiz-header {
   display: flex; justify-content: space-between;
@@ -384,6 +440,14 @@
 .question-passage p { margin: 0 0 0.75rem; }
 .question-passage p:last-child { margin-bottom: 0; }
 
+.question-image {
+  display: block;
+  width: 100%;
+  max-width: 32rem;
+  margin: 0 auto 1rem;
+  border-radius: 0.5rem;
+}
+
 .option-list {
   list-style: none; padding: 0; margin: 0;
   display: flex; flex-direction: column; gap: 0.5rem;
@@ -403,8 +467,9 @@
 .practice-quiz { display: flex; flex-direction: column; gap: 1.5rem; margin: 1.5rem 0; }
 .practice-question .result-explanation { margin-top: 0.75rem; }
 
+/* Must stay declared after .page-footer-nav (same specificity) so this space-between layout wins over the footer's default flex-end. */
 .quiz-nav {
-  display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem;
+  display: flex; justify-content: space-between; align-items: center;
 }
 .quiz-saving { font-size: 0.78rem; opacity: 0.6; }
 
@@ -975,6 +1040,9 @@ button.primary { padding: 0.6rem 1rem; border-radius: 0.5rem; cursor: pointer; }
     inset: 3.5rem 0 0 0;
     z-index: 10;
     background: rgb(0 0 0 / 0.45);
+  }
+  .shell:not(.collapsed) .page-footer-nav {
+    z-index: 5;
   }
 }
 

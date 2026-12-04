@@ -85,6 +85,8 @@ export async function seedSubject(
             position: q.position,
             prompt: q.prompt,
             explanation: q.explanation,
+            imageUrl: q.imageUrl ?? null,
+            imageAlt: q.imageAlt ?? null,
           })
           .returning({ id: questions.id });
 
@@ -112,6 +114,7 @@ export async function seedSubject(
             title: topic.title,
             content: topic.content,
             videoUrl: topic.videoUrl ?? null,
+            videoPosition: topic.videoPosition ?? 'top',
             moduleId: moduleIdByTitle.get(topic.title) ?? null,
           })),
         );

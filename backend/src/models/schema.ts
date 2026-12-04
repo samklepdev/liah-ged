@@ -128,6 +128,11 @@ export const topics = pgTable('topics', {
   /** The lesson's video link (e.g. a YouTube watch URL), extracted from the
    *  source PDF. Null for topics with no video. */
   videoUrl: text('video_url'),
+  /** Where the video embed sits relative to the lesson content. Almost
+   *  always 'top' (the default, matching how videos were originally
+   *  extracted from the source PDFs) — 'bottom' is a per-topic override for
+   *  content added after the fact where the video belongs at the end. */
+  videoPosition: text('video_position').$type<'top' | 'bottom'>().notNull().default('top'),
   /** Set when this topic's title matches one of the course's module titles
    *  — the topic page then shows that module's questions inline as
    *  ungraded practice. Null for ordinary reading topics. */
@@ -147,6 +152,13 @@ export const questions = pgTable(
     position: integer('position').notNull(),
     prompt: text('prompt').notNull(),
     explanation: text('explanation').notNull(),
+    /** Path to a supporting graph/chart/photo (e.g. "/images/foo.png"), shown
+     *  above the prompt. Null for the vast majority of questions, which are
+     *  text-only. */
+    imageUrl: text('image_url'),
+    /** Alt text for imageUrl — describes the graph/chart/photo for screen
+     *  readers. Null whenever imageUrl is null. */
+    imageAlt: text('image_alt'),
   },
   (t) => [unique('questions_course_position_unique').on(t.courseId, t.position)],
 );

@@ -20,6 +20,7 @@ function makeTopicDetail(overrides: Partial<TopicDetail> = {}): TopicDetail {
     title: 'In this lesson…',
     content: 'You will learn about vocabulary.',
     videoUrl: null,
+    videoPosition: 'top',
     courseSlug: 'ged-language-arts-vocabulary-questions',
     courseTitle: 'Vocabulary Questions',
     subjectSlug: 'ged-language-arts',
@@ -128,6 +129,8 @@ describe('TopicPage', () => {
             position: 1,
             prompt: 'What is 1 + 1?',
             explanation: 'Basic addition.',
+            imageUrl: null,
+            imageAlt: null,
             options: [
               { id: 'q1-a', label: 'A', body: '1', isCorrect: false },
               { id: 'q1-b', label: 'B', body: '2', isCorrect: true },

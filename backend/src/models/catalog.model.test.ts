@@ -96,6 +96,7 @@ test('findTopic returns one topic with its course/subject context and the next t
     title: 'In this lesson…',
     content: 'Overview text.',
     videoUrl: null,
+    videoPosition: 'top',
     courseSlug: 'ged-demo-course',
     courseTitle: 'Demo Course',
     subjectSlug: 'ged-demo',

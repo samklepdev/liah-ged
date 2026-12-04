@@ -1,0 +1,1 @@
+ALTER TABLE "topics" ADD COLUMN "video_position" text DEFAULT 'top' NOT NULL;
