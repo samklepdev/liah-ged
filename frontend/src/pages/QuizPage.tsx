@@ -64,13 +64,7 @@ export function QuizPage() {
       )}
 
       {onReview ? (
-        <ReviewGrid
-          questions={quiz.questions}
-          answers={answers}
-          onJump={state.goTo}
-          onSubmit={() => void handleSubmit()}
-          submitting={state.submitting}
-        />
+        <ReviewGrid questions={quiz.questions} answers={answers} onJump={state.goTo} />
       ) : (
         <QuestionCard
           question={quiz.questions[index]!}
@@ -79,12 +73,21 @@ export function QuizPage() {
         />
       )}
 
-      <div className="quiz-nav">
-        <button type="button" className="primary" onClick={state.back} disabled={index === 0}>
+      <div className="quiz-nav page-footer-nav">
+        <button type="button" className="footer-back" onClick={state.back} disabled={index === 0}>
           Back
         </button>
         <span className="quiz-saving">{state.saving ? 'Saving…' : ''}</span>
-        {!onReview && (
+        {onReview ? (
+          <button
+            type="button"
+            className="primary"
+            onClick={() => void handleSubmit()}
+            disabled={state.submitting}
+          >
+            {state.submitting ? 'Submitting…' : 'Submit quiz'}
+          </button>
+        ) : (
           <button type="button" className="primary" onClick={state.next}>
             {index === total - 1 ? 'Review' : 'Next'}
           </button>

@@ -4,14 +4,10 @@ export function ReviewGrid({
   questions,
   answers,
   onJump,
-  onSubmit,
-  submitting,
 }: {
   questions: QuizQuestion[];
   answers: Record<string, string>;
   onJump: (index: number) => void;
-  onSubmit: () => void;
-  submitting: boolean;
 }) {
   const unanswered = questions.filter((q) => !answers[q.id]);
 
@@ -38,10 +34,6 @@ export function ReviewGrid({
           </button>
         ))}
       </div>
-
-      <button type="button" className="primary" onClick={onSubmit} disabled={submitting}>
-        {submitting ? 'Submitting…' : 'Submit quiz'}
-      </button>
     </div>
   );
 }
