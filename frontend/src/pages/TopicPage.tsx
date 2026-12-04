@@ -91,7 +91,11 @@ export function TopicPage() {
 
       <div className="page-footer-nav">
         {topic.next ? (
-          <Link to={`/courses/${topic.courseSlug}/topics/${topic.next.position}`} className="primary">
+          <Link
+            to={`/courses/${topic.courseSlug}/topics/${topic.next.position}`}
+            className="primary"
+            title={`Next: ${topic.next.title}`}
+          >
             Next: {topic.next.title}
           </Link>
         ) : (
